@@ -1,0 +1,716 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\hypersetup{
+  pdftitle={The weak Tits alternative for CAT(0) groups},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Ftwo}{F_2}
+\newcommand{\Is}{\operatorname{Is}}
+\newcommand{\bd}{\partial}
+\newcommand{\tits}{\partial_T}
+\newcommand{\ang}{\angle_T}
+\newcommand{\dT}{d_T}
+\newcommand{\Ant}{\operatorname{Ant}}
+\newcommand{\Opp}{\operatorname{Opp}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title[The weak Tits alternative for CAT(0) groups]{The weak Tits alternative for CAT(0) groups}
+\author{Dave Goel}
+\subjclass[2020]{Primary 20F65, 20F67; Secondary 20E05, 51E24, 53C23}
+\keywords{CAT(0) groups, Tits alternative, rank rigidity, Tits boundary, spherical buildings, cocompact actions, group laws}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25537970}{December 22, 2026, 17:56 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TNMLC.MDGSW}{mathpreprints.org/TNMLC.MDGSW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+It is a well-known open problem whether CAT(0) groups satisfy the Tits alternative. We solve it for the group itself: every group acting properly discontinuously and cocompactly by isometries on a proper CAT(0) space is virtually abelian or contains a nonabelian free subgroup. Whether all of its subgroups satisfy the same alternative remains open. The theorem was known, among other cases, for Hadamard manifolds, for cube complexes, for type-preserving actions on buildings by Karpinski, Osajda and Przytycki, and, by an argument of Caprace in their paper, for products of spaces with rank rigidity. We treat all proper CAT(0) spaces, geodesically complete or not. More generally, we show that a group of isometries acting cocompactly on a proper CAT(0) space, discrete or not, contains a nonabelian free subgroup or has amenable closure in the isometry group. The proofs rest on the rank rigidity theorems of Cavallucci, Lytchak and Stadler, whose alternative for the Tits boundary we extend to actions that are not discrete, and on a free subgroup theorem for spaces whose Tits boundary is a thick spherical building. For arbitrary subgroups of CAT(0) groups we show that a subgroup satisfying a nontrivial group law is virtually abelian.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/TNMLC.MDGSW}{mathpreprints.org/TNMLC.MDGSW} and \href{https://github.com/david44hello/paper_weak-tits-alternative-cat0-groups/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 17:56 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25537970}{doi:10.5281/zenodo.25537970} (latest \href{https://doi.org/10.5281/zenodo.25537969}{25537969}) \textperiodcentered{} \href{https://github.com/david44hello/paper_weak-tits-alternative-cat0-groups/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/TNMLC.MDGSW/mv1/}{mv1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}
+
+A \emph{CAT(0) group} is a group that acts geometrically, that is, properly discontinuously and cocompactly by isometries, on a proper CAT(0) space. In 1972 Tits proved that a finitely generated linear group is virtually solvable or contains a nonabelian free group \cite{Tit72}. Virtually solvable subgroups of CAT(0) groups are virtually abelian \cite[Theorem II.7.8]{BH99}. So for a CAT(0) group one asks whether it is virtually abelian or contains a copy of the free group $\Ftwo$ of rank two. We answer this question.
+
+\begin{theorem}\label{thm:main}
+Let $\Gamma$ be a group acting properly discontinuously and cocompactly by isometries on a proper CAT(0) space. Then $\Gamma$ is virtually abelian or contains a nonabelian free subgroup.
+\end{theorem}
+
+The theorem concerns the group $\Gamma$ itself. Karpinski, Osajda and Przytycki \cite{KOP24} call this form the \emph{weak Tits alternative}. Whether every subgroup of a CAT(0) group is virtually abelian or contains $\Ftwo$ remains open.
+
+The next theorem drops discreteness. Caprace and Monod \cite{CM13} call it a notorious open problem to obtain a version of the Tits alternative for groups of isometries of a proper CAT(0) space with a cocompact isometry group. They describe the amenable groups of this kind and ask whether the others contain nonabelian free groups. The following theorem gives such a statement for groups that act cocompactly themselves.
+
+\begin{theorem}\label{thm:cocompact}
+Let $X$ be a proper CAT(0) space and let $G\le\Is(X)$ be a subgroup that acts cocompactly on $X$, not necessarily closed or discrete. Then $G$ contains a nonabelian free subgroup, or the closure of $G$ in $\Is(X)$ is amenable.
+\end{theorem}
+
+In the second alternative $G$ itself need not be amenable as an abstract group, see \cref{sec:cocompact}. For arbitrary subgroups of CAT(0) groups we prove a weaker statement.
+
+\begin{theorem}\label{thm:laws}
+Let $H$ be a subgroup of a CAT(0) group. If $H$ is not virtually abelian, then for every $N$ there are $a,b\in H$ such that no nontrivial reduced word of length at most $N$ in $a^{\pm1},b^{\pm1}$ represents the identity. In particular, a subgroup of a CAT(0) group that satisfies a nontrivial group law is virtually abelian.
+\end{theorem}
+
+\Cref{thm:laws} contains the theorem of Hou, Izeki, Ji, Karlsson and Wu that torsion subgroups of CAT(0) groups are finite \cite{HIJKW26}. Indeed, a CAT(0) group has only finitely many conjugacy classes of finite subgroups \cite[Corollary II.2.8]{BH99}. So a torsion subgroup satisfies a law $x^m=1$ and is virtually abelian. It is also finitely generated \cite[Theorem II.7.8]{BH99}, hence finite. Our proof of \cref{thm:laws} extends their block-swap lemma, for symmetric random walks, from powers of one element to words in two elements.
+
+\subsection*{Earlier results and what is new}
+\Cref{thm:main} was known in the following cases.
+\begin{itemize}
+\item Hadamard manifolds, by the rank rigidity theorem of Ballmann \cite{Bal85} and Burns and Spatzier \cite{BS87}, see \cite{Bal95}.
+\item Groups of automorphisms of Euclidean buildings, and two-dimensional complexes without boundary that carry an invariant piecewise smooth metric, by Ballmann and Brin \cite[Theorems E and F]{BB95}.
+\item CAT(0) cube complexes, by Sageev and Wise \cite{SW05}, for all subgroups. See also Caprace and Sageev \cite{CS11}.
+\item Two-dimensional simplicial complexes with a piecewise smooth metric, by Osajda and Przytycki \cite{OP22}, for all finitely generated groups that act with a bound on the orders of the cell stabilizers.
+\item Type-preserving actions on arbitrary buildings, by Karpinski, Osajda and Przytycki \cite[Theorem A]{KOP24}. An appendix to their paper outlines an argument of Caprace for geometric actions on products of CAT(0) spaces that satisfy rank rigidity, where the action is assumed to be type-preserving if all factors are Euclidean buildings \cite[Theorem B]{KOP24}.
+\item Geodesically complete spaces without flats of dimension three, by Stadler \cite[Corollary C]{Sta22}, and geodesically complete spaces for which the group satisfies the duality condition and has finite Morse rank \cite[Theorem E]{Sta26}.
+\end{itemize}
+Ji and Wu \cite{JW25} considered finitely generated groups that act properly discontinuously, but not necessarily cocompactly, on visibility spaces with bounded packing. They proved that such a group is almost nilpotent or contains a nonabelian free subgroup.
+
+In December 2026 Cavallucci, Lytchak and Stadler proved the rank rigidity conjecture for geometric actions on geodesically complete spaces \cite{CLS26a}. In \cite{CLS26b} they proved a corresponding theorem for all unbounded proper CAT(0) spaces with a geometric group action. If the group contains no isometry of rank one, then the Tits boundary is a spherical join or a spherical building. Our proofs of \cref{thm:main,thm:cocompact} rest on these two papers. The structure of the argument for products follows Caprace's argument in \cite{KOP24}.
+
+For geodesically complete spaces \cref{thm:main} is close to a corollary of \cite{CLS26a} and \cite[Theorem B]{KOP24}. In that theorem the group acts geometrically on the product, and rank rigidity of each factor is a hypothesis. The group acts cocompactly on a factor, but perhaps not discretely, so \cite{CLS26a} does not provide this hypothesis directly. The new content of \cref{thm:main} is a form of rank rigidity for such factors and the passage to proper CAT(0) spaces that are not geodesically complete. In such spaces the factors need not be symmetric spaces or Euclidean buildings, even if their Tits boundaries are buildings.
+
+\subsection*{Two ingredients}
+A CAT(0) group may act on a product, and then its action on a single factor need not be discrete. This happens for irreducible lattices in products of trees. We therefore need a version of the boundary theorem of \cite{CLS26b} without discreteness. An isometry has \emph{rank one} if it translates a line that does not bound a flat half-plane.
+
+\begin{theorem}\label{thm:boundary}
+Let $X$ be an unbounded proper CAT(0) space and let $G$ be a group of isometries acting cocompactly on $X$, not necessarily discretely. Suppose that $G$ fixes no point of $\bd X$ and that $G$ contains no isometry of rank one. Then $\tits X$ is a nontrivial spherical join or a thick irreducible spherical building of dimension at least one.
+\end{theorem}
+
+The second ingredient treats the building case directly by a ping-pong argument on chambers. It uses neither linear groups nor a Euclidean building with the given boundary, so exotic buildings need no separate treatment. By convention, a \emph{thick} spherical building is not empty and has no round sphere as a spherical join factor. It may be reducible.
+
+\begin{theorem}\label{thm:building}
+Let $X$ be a proper CAT(0) space whose Tits boundary is a thick spherical building, and let $G$ be a group of isometries of $X$ whose limit set is all of $\bd X$. Then $G$ fixes a point of $\bd X$ or contains a nonabelian free subgroup.
+\end{theorem}
+
+The first alternative in \cref{thm:building} cannot be omitted. The group of upper triangular matrices in $\mathrm{SL}_3(\mathbb{Q}_p)$ is solvable and acts cocompactly on the Euclidean building of $\mathrm{SL}_3(\mathbb{Q}_p)$.
+
+\Cref{thm:laws,thm:building} do not depend on \cite{CLS26a,CLS26b}.
+
+\subsection*{Organization}
+\Cref{sec:boundary} proves \cref{thm:boundary}, and \cref{sec:buildings} proves \cref{thm:building}. They are combined in \cref{sec:main} to prove \cref{thm:main}. \Cref{sec:cocompact} contains the proof of \cref{thm:cocompact}, and \cref{sec:laws} the proof of \cref{thm:laws}.
+
+\subsection*{Conventions}
+For a proper CAT(0) space $X$ we write $\bd X$ for the visual boundary with the cone topology and $\tits X$ for the same set with the Tits metric $\dT\in[0,\infty]$. The Tits angle is $\ang=\min\{\dT,\pi\}$. It is lower semicontinuous in the cone topology. We fix a base point $o\in X$ and write $g_n o\to\xi$ for convergence in $X\cup\bd X$. The \emph{limit set} of a group of isometries is the set of accumulation points in $\bd X$ of an orbit. Two points of $\bd X$ are \emph{antipodal} if their Tits angle is $\pi$, and $\Ant(\xi)$ is the set of antipodes of $\xi$. We write $\Is(X)$ for the isometry group of $X$ with the topology of uniform convergence on compact sets. A group acts \emph{minimally} on $X$ if $X$ contains no proper nonempty closed convex invariant subset. If a cited paper has an arXiv version, numbers of theorems and sections refer to that version.
+
+\section{The boundary alternative without discreteness}\label{sec:boundary}
+
+In this section we prove \cref{thm:boundary}. The strategy is that of \cite{CLS26b}, where the acting group is discrete. Discreteness enters there in the absence of fixed points at infinity, in the bound $3\pi/2$ for the Tits diameter, and in two steps of the case of a minimal action at infinity, one of which only needs the group to be countable. The passage from a rank one line to a rank one isometry does not need discreteness, but it needs that the endpoints of the line are dual. We treat these points in \cref{sub:dual,sub:reduction,sub:diameter} and then go through the remaining arguments of \cite{CLS26a,CLS26b} in \cref{sub:inputs}.
+
+Throughout, $X$ is an unbounded proper CAT(0) space and $G\le\Is(X)$ acts cocompactly on $X$. No discreteness is assumed. The Tits boundary has finite dimension by \cite[Theorem C]{Kle99}, and we put $n=\dim\tits X+1$. For $\xi\in\bd X$ and a nonempty subset $M\subset\bd X$ write
+\[
+\ang(\xi,M)=\inf_{m\in M}\ang(\xi,m),\qquad |\xi,M|_H=\sup_{m\in M}\ang(\xi,m).
+\]
+Closed subsets of $\bd X$ are closed in the cone topology. A \emph{minimal set} is a minimal nonempty closed $G$-invariant subset of $\bd X$.
+
+\subsection{Dual points and the closing lemma}\label{sub:dual}
+
+Points $\xi,\eta\in\bd X$ are \emph{$G$-dual} if there are $g_i\in G$ with $g_i^{-1}o\to\xi$ and $g_io\to\eta$. Let $\operatorname{Dual}(\xi)$ be the set of points dual to $\xi$. Let $\mathcal{E}$ be the closure of $G$ in the space of all maps $\bd X\to\bd X$ with the topology of pointwise convergence. It is a compact semigroup, whose elements are called \emph{limit operators}. If $M\subset\bd X$ is closed and $G$-invariant, then $TM\subset M$ for $T\in\mathcal{E}$.
+
+\begin{lemma}\label{lem:dual}
+\begin{enumerate}
+\item\label{it:closure} Let $H\le\Is(X)$ have the same closure in $\Is(X)$ as $G$. Then $H$ acts cocompactly, and $G$ and $H$ have the same fixed points in $\bd X$, the same closed invariant subsets of $X$ and of $\bd X$, the same dual pairs and the same limit operators.
+\item\label{it:dualset} Duality is symmetric. For every $\xi$ the set $\operatorname{Dual}(\xi)$ is nonempty, closed and $G$-invariant.
+\item\label{it:pi} Let $g_i^{-1}o\to\xi$ and $g_io\to\eta$, and let $T\in\mathcal{E}$ be a cluster point of $(g_i)$. Then $\ang(\xi,p)+\ang(\eta,Tp)\le\pi$ for all $p\in\bd X$.
+\item\label{it:radius} If $M\subset\bd X$ is nonempty, closed and $G$-invariant and $\eta\in\operatorname{Dual}(\xi)$, then $|\xi,M|_H+\ang(\eta,M)\le\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(\ref{it:closure}) It is enough to compare a group with its closure. If the translates of a compact set $C$ under $\overline H$ cover $X$, then the translates of the closed $1$-neighbourhood of $C$ under $H$ cover $X$. The group $\Is(X)$ acts continuously on $X$ and on $\bd X$, which gives the assertions on fixed points, closed invariant sets and limit operators. Let $g_i\in\overline H$ with $g_i^{-1}o\to\xi$ and $g_io\to\eta$. Choose $h_i\in H$ so close to $g_i$ that $d(h_io,g_io)\le1$ and $d(h_i^{-1}o,g_i^{-1}o)\le1$. Then $h_i^{-1}o\to\xi$ and $h_io\to\eta$.
+
+(\ref{it:dualset}) Symmetry follows by passing to inverses, and closedness by a diagonal argument. Replacing $g_i$ by $gg_i$ gives invariance. By cocompactness there are $g_i\in G$ such that $g_i^{-1}o$ stays at bounded distance from the point at distance $i$ from $o$ on the ray $o\xi$. Then $g_i^{-1}o\to\xi$, and any limit of $g_io$ in $\bd X$ is dual to $\xi$.
+
+(\ref{it:pi}) This is the $\pi$-convergence property of Papasoglu and Swenson \cite[Lemma 19]{PS09}, in the form of \cite[Lemma 2.3]{CLS26a}. In \cite{PS09} it is stated for groups that act properly, but the proof concerns arbitrary sequences of isometries $g_i$ with the given limits, as is also pointed out in \cite{CM15} after the proof of Proposition 2.15.
+
+(\ref{it:radius}) Let $T$ be as in (\ref{it:pi}). For $p\in M$ we have $Tp\in M$, so $\ang(\eta,M)\le\ang(\eta,Tp)\le\pi-\ang(\xi,p)$. Take the supremum over $p\in M$.
+\end{proof}
+
+A line has \emph{rank one} if it does not bound a flat half-plane.
+
+\begin{lemma}[Ballmann]\label{lem:closing}
+Let $c$ be a line of rank one in $X$ whose endpoints are $G$-dual. Then $G$ contains an isometry of rank one.
+\end{lemma}
+
+\begin{proof}
+Choose $g_i\in G$ with $g_i^{-1}o\to c(-\infty)$ and $g_io\to c(+\infty)$. By \cite[Lemma III.3.2]{Bal95}, stated for arbitrary sequences of isometries of a proper CAT(0) space in \cite[Lemma 3.7]{Lin18}, $g_i$ has rank one for all large $i$.
+\end{proof}
+
+\subsection{Reduction}\label{sub:reduction}
+
+Suppose from now on that $G$ satisfies the hypotheses of \cref{thm:boundary}: it fixes no point of $\bd X$ and contains no isometry of rank one.
+
+\begin{lemma}\label{lem:reduction}
+It suffices to prove \cref{thm:boundary} under the following additional assumptions.
+\begin{enumerate}
+\item[(R0)] $G$ is countable.
+\item[(R1)] $G$ acts minimally on $X$, that is, no proper nonempty closed convex subset is $G$-invariant.
+\item[(R2)] $\tits X$ is not a nontrivial spherical join. In particular it is not a round sphere of positive dimension.
+\item[(R3)] $X$ is irreducible, boundary-minimal and not isometric to a Euclidean space.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The group $\Is(X)$ is second countable, so $G$ contains a countable subgroup $H$ that is dense in $G$. By \cref{lem:dual}(\ref{it:closure}) the group $H$ acts cocompactly and fixes no point of $\bd X$, and as a subgroup of $G$ it contains no isometry of rank one. The conclusion of \cref{thm:boundary} does not involve the group. So we may replace $G$ by $H$ and assume (R0).
+
+A decreasing family of nonempty closed convex $G$-invariant subsets of $X$ has nonempty intersection, because each member meets a fixed compact set. By Zorn's lemma there is a minimal one, $X'$, and $G$ acts minimally on it. The function $d(\cdot,X')$ is continuous and $G$-invariant, hence bounded, so $X$ lies in a bounded neighbourhood of $X'$. Thus $\bd X'=\bd X$ and $\tits X'=\tits X$, and $G$ acts cocompactly on $X'$ without fixed points at infinity.
+
+We claim that no $g\in G$ has rank one on $X'$. Suppose that $g$ translates a line $c\subset X'$ that bounds no flat half-plane in $X'$. Since $g$ does not have rank one on $X$, the line $c$ bounds a flat half-plane in $X$. Its ideal boundary contains a point $\zeta$ with $\ang(\zeta,c(\pm\infty))=\pi/2$. By \cite[Lemma 2.8]{CM15}, applied to $X'$, the point $\zeta$ lies in the boundary of the parallel set of $c$ in $X'$, which splits as $\RR\times Y$. Hence $\zeta\in\bd Y$, and the ray in $Y$ towards $\zeta$ that starts at the point corresponding to $c$ spans with $c$ a flat half-plane in $X'$, a contradiction.
+
+So we may replace $X$ by $X'$ and assume (R1). If $\tits X$ is a nontrivial spherical join, \cref{thm:boundary} holds, so we may assume (R2). By \cite[Proposition 1.5]{CM09} the space $X$ is boundary-minimal: no proper closed convex subset has the full boundary $\bd X$. A product decomposition of $X$ with a bounded factor that is not a point contradicts this, and one with two unbounded factors contradicts (R2). So $X$ is irreducible. If $X$ were isometric to $\RR^m$ with $m\ge2$, then $\tits X$ would be a round sphere of positive dimension, contrary to (R2). If $X$ were isometric to $\RR$, then $G$ would contain a nontrivial translation by cocompactness, and this is an isometry of rank one.
+\end{proof}
+
+We assume (R0) to (R3) for the rest of the section. By (R1) and the absence of fixed points at infinity, $G$ is geometrically dense in the sense of \cite{Ric20}. Ricks proves in \cite[Theorem 8]{Ric20} that $X$ splits as a nontrivial product if some nonempty invariant subset of $\tits X$ has circumradius at most $\pi/2$. No discreteness is assumed there. Since $X$ is irreducible,
+\begin{equation}\label{eq:radius}
+\inf_{\xi\in\bd X}|\xi,M|_H>\frac{\pi}{2}\qquad\text{for every nonempty closed $G$-invariant }M\subset\bd X .
+\end{equation}
+
+\subsection{The Tits diameter}\label{sub:diameter}
+
+For discrete groups the following bound is due to Papasoglu and Swenson \cite[Theorem 23]{PS09}.
+
+\begin{proposition}\label{prop:diameter}
+The Tits diameter of $\tits X$ is at most $3\pi/2$. In particular $\bd X$ is connected, and $n\ge2$.
+\end{proposition}
+
+\begin{proof}
+Fix a minimal set $M$.
+
+\emph{Step 1. For every $x\in\bd X$ there is $m\in M$ with $\dT(x,m)<\pi/2$.} Choose $y\in\operatorname{Dual}(x)$. Then $x\in\operatorname{Dual}(y)$, and \cref{lem:dual}(\ref{it:radius}) together with \eqref{eq:radius} gives $\ang(x,M)\le\pi-|y,M|_H<\pi/2$. The infimum defining $\ang(x,M)$ is attained, because the Tits angle is lower semicontinuous and $M$ is compact.
+
+\emph{Step 2. $\dT(x,m)\le\pi$ for all $x\in\bd X$ and $m\in M$.} Suppose that $\dT(x,m)>\pi$. Then $\ang(x,m)=\pi$. Let $y\in\operatorname{Dual}(x)$ and let $T$ be a limit operator as in \cref{lem:dual}(\ref{it:pi}) for the pair $(x,y)$. It satisfies $\ang(y,Tm)\le\pi-\ang(x,m)=0$, so $y=Tm\in M$. Hence $\operatorname{Dual}(x)\subset M$. Since $\operatorname{Dual}(x)$ is nonempty, closed and invariant and $M$ is minimal, $\operatorname{Dual}(x)=M$. In particular $x$ and $m$ are dual. As $\dT(x,m)>\pi$, there is a line $c$ in $X$ from $x$ to $m$, and $c$ does not bound a flat half-plane \cite[Proposition II.9.21]{BH99}. By \cref{lem:closing} the group $G$ contains an isometry of rank one, a contradiction.
+
+\emph{Step 3.} For $x,x'\in\bd X$ choose $m\in M$ with $\dT(x,m)<\pi/2$. Then $\dT(x,x')\le\dT(x,m)+\dT(m,x')\le3\pi/2$.
+
+Thus $\tits X$ is path connected. The identity map from $\tits X$ to $\bd X$ is continuous, so $\bd X$ is connected. Since $X$ is unbounded, proper and cocompact, it contains a line. Its endpoints are distinct and lie at finite Tits distance, so $\tits X$ contains a nonconstant geodesic and $n\ge2$.
+\end{proof}
+
+\subsection{The arguments of Cavallucci, Lytchak and Stadler}\label{sub:inputs}
+
+We now explain why the remaining steps of \cite{CLS26b} hold in our setting. References of the form \S A.$k$ and \S B.$k$ are to Section $k$ of \cite{CLS26a} and of \cite{CLS26b}, respectively, in the first arXiv versions. We use the arguments of these papers and not only their theorems. In both papers the acting group is called $\Gamma$. We use two groups. The countable group $G$ is needed for \cite[Lemma 6]{CLS26b}, and its closure $\overline G$ is needed for the quotient of the space of parametrized flats in \S A.3. By \cref{lem:dual}(\ref{it:closure}) the two groups have the same closed invariant sets, dual pairs and limit operators, so statements about these objects can be passed from one group to the other.
+
+The finite sets that occur in \cite{CLS26a,CLS26b}, such as finite covers, finite packings, finite traces, the finite set of frames and the finite reflection group, are obtained from compactness and from the geometry of $X$. None of them comes from proper discontinuity.
+
+The following table lists the places in \cite{CLS26a,CLS26b} where discreteness of $\Gamma$ or a consequence of it is used, and what replaces it here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.17\textwidth}p{0.33\textwidth}@{}}
+\hline
+Consequence of discreteness & Place & Replacement\\
+\hline
+The image of $\Gamma$ in $\Is(X)$ is closed & \S A.2.5, \S A.3 & pass to $\overline G$, \cref{lem:dual}(\ref{it:closure})\\
+$\Gamma$ fixes no point at infinity, by unimodularity and \cite[Theorem M]{CM13} & \S A.5, \S B.2.2 & hypothesis of \cref{thm:boundary}\\
+The Tits diameter is at most $3\pi/2$, by \cite[Theorem 23]{PS09} & \S B.2.2 & \cref{prop:diameter}\\
+$\Gamma$ is countable & \S B.4.1 & (R0)\\
+The action on a flat is crystallographic & \S B.4.5 & (R2), see \cref{prop:minimal}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:antipodal}
+The boundary $\bd X$ contains two antipodal points, each of which lies in a minimal set.
+\end{proposition}
+
+\begin{proof}
+This is proved in \S B.3 for discrete $\Gamma$, by contradiction, under the assumptions collected in \S B.2.2. These are that $X$ is $\Gamma$-minimal, irreducible and non-Euclidean, that $\Gamma$ fixes no point at infinity, and that $\tits X$ is connected of diameter at most $3\pi/2$ and not a nontrivial join. For $G$ they hold by \cref{lem:reduction}, by hypothesis, and by \cref{prop:diameter}. The proof in \S B.3 refers to parts of \cite{CLS26a}. We list how the group enters.
+\begin{enumerate}
+\item \S A.2.5--A.2.8 (dual points, limit operators, pulling, incompressible pairs). Discreteness is mentioned in \S A.2.5 only to ensure that the image of $\Gamma$ in $\Is(X)$ is closed. The statements use the pulling construction, which is available at every ideal point by cocompactness, the $\pi$-convergence property, the semigroup $\mathcal{E}$, and the facts on dual points in \cref{lem:dual}. The criterion for incompressible pairs in \cite[Lemma 2.6]{CLS26a} uses geodesic completeness. It is replaced by \cite[Lemma 3]{CLS26b}, which does not.
+\item \S A.3 (minimal flats, the retraction onto a round sphere $\Sigma$, the incompressible set $K$, the group $J$, simultaneous collapse). This section is written for a closed subgroup of $\Is(X)$ that acts cocompactly. We apply it to $\overline G$.
+\item \S A.4 (spherical rigidity) does not involve a group.
+\item \S A.5 (a minimal set with finite trace). The group enters through minimality of the action, through the absence of fixed points at infinity, which is deduced there from \cite[Theorem M]{CM13} and is a hypothesis here, and through the estimate (5.1) of \cite{CLS26a}, which is \eqref{eq:radius}.
+\item \S A.6 (local incompressibility). Elements of the group are used to move points of $X$ into a fixed compact set, and to choose finite sets of elements by compactness of a minimal set $M$, namely a set of $g$ such that the translates by $g$ of a given open subset of $M$ cover $M$, and a set that moves any given point of $M$ close to any other. Both are available for $G$.
+\item \S A.7 and \S A.8 (the polytope $K$, frames, reflections) use limit operators, the pulling construction, and the results of the preceding sections.
+\end{enumerate}
+The changes that \S B.3 makes to these arguments in order to avoid geodesic completeness concern the geometry of $X$ and use the group only through pulling and through cocompactness. The constant $D$ of \S B.2.1 exists for every unbounded proper CAT(0) space with a cocompact isometry group by \cite[Theorem 5]{GO07}, which is Corollary 3 in the published version. No cocompact discrete group is assumed there.
+\end{proof}
+
+\begin{proposition}\label{prop:minimal}
+If $G$ acts minimally on $\bd X$, then $X$ contains a line of rank one.
+\end{proposition}
+
+\begin{proof}
+For discrete groups this is \cite[Proposition 5]{CLS26b}, proved in \S B.4. In \S B.4.1--B.4.4 the group is used only through countability, through cocompactness, and through the fact that any two ideal points are dual. Countability is needed at the end of the proof of \cite[Lemma 6]{CLS26b}, where a dense $G_\delta$ subset of $\bd X$ is intersected with all its translates, and it holds by (R0). Duality of all pairs follows from \cref{lem:dual}(\ref{it:dualset}) and minimality on $\bd X$. The result quoted there from \S A.10 is stated for every proper cocompact CAT(0) space.
+
+In \S B.4.5 discreteness is used once. There $\Sigma$ is the Tits boundary of a flat of maximal dimension $n$, and $K\subset\Sigma$ is the incompressible set of \cite[Lemma 3.3]{CLS26a}. If $K$ contains an antipodal pair, it is shown that $\bd X=\Sigma$, and this is excluded because the action on the flat would be crystallographic. In our case $\bd X=\Sigma$ is impossible by (R2), since $n\ge2$ and $\Sigma$ would be a round sphere of positive dimension. So $K$ contains no antipodal pair, and the argument of \S B.4.5 continues without change. It shows that $K$ is a single point. The simultaneous collapse of \cite[Lemma 3.4]{CLS26a}, applied to $\overline G$ and the minimal set $\bd X$, then gives an element $g$ that moves the boundary of a flat into a prescribed neighbourhood of a point. By density $g$ can be chosen in $G$. The rest of the argument uses this $g$ together with the equivariance of the compact family of maps of \S B.4.3 and of Busemann functions, and both hold for every group of isometries.
+\end{proof}
+
+\begin{remark}
+Cocompactness and minimality on $\bd X$ alone do not give a line of rank one. A countable group of isometries of $\RR^2$ that contains a lattice of translations and a rotation of infinite order acts cocompactly on $\RR^2$ and minimally on $\bd\RR^2$, but $\RR^2$ contains no line of rank one.
+\end{remark}
+
+Call a subset $A\subset\bd X$ \emph{symmetric} if it contains every antipode of each of its points.
+
+\begin{proposition}[{\cite[Proposition 8]{CLS26b}}]\label{prop:symmetric}
+Suppose that $\bd X$ contains a nonempty proper closed symmetric subset. Then $\tits X$ is a nontrivial spherical join or a spherical building.
+\end{proposition}
+
+\begin{proof}
+The proof in \S B.5 concerns the space $X$ and uses limit operators of a closed cocompact group of isometries. We take the group $\Is(X)$. The results quoted there from \cite{CM15} are stated for proper CAT(0) spaces with cocompact isometry group. Section B.5 also adapts arguments of Stadler \cite{Sta24,Sta26}. There the group is used only to move points of $X$ into a fixed compact set, and through the equivariance of the quotient map $\delta:\tits X\to\Delta$ of \S B.5.1. Every isometry of $X$ permutes the fibres of $\delta$ and induces an isometry of $\Delta$, so both are available for $\Is(X)$. Since $\delta$ is continuous in the cone topology and $\Delta$ is compact, limit operators also induce isometries of $\Delta$. The retractions onto a sphere $\Sigma$ in \S B.5.3 fix $\Sigma$ pointwise, and $\delta(\Sigma)=\Delta$, so they induce the identity on $\Delta$. The remaining difference is that $X$ is assumed to be geodesically complete in \cite{Sta24,Sta26}. Section B.5 explains how this is avoided, and we add some details in \cref{rem:symmetric}.
+\end{proof}
+
+\begin{remark}\label{rem:symmetric}
+Section B.5 refers to several proofs whose original statements have stronger hypotheses. For the convenience of the reader we add three details, in the notation of \S B.5.
+\begin{enumerate}
+\item \emph{Branch points in \S B.5.5.} Let $w\in S(V)$, and suppose that a meridian from $w$ to $-w$ through the circle $C\subset S(U)$ branches after its midpoint. Extending the new branch gives an antipode $b\ne-w$ of $w$. For a direction $u$ in the circle of directions from $w$ to $C$ let $c_u$ and $d_u$ be the meridians from $w$ to $-w$ and to $b$ with initial direction $u$. They form two round $2$-spheres. Let $s(u)$ be the largest time up to which $c_u$ and $d_u$ agree. The function $s$ is positive and takes values in the finite set of common subdivision times. Let $m>\pi/2$ be its maximum, attained at $u_0$. The short geodesic from $c_{u_0}(m)$ to a common point of the two spheres in a nearby direction lies in both spheres. So there are directions $u\neq u_0$ arbitrarily close to $u_0$ with $s(u)$ arbitrarily close to $m$, hence with $s(u)=m$. The midpoint of $c_{u_0}(m)$ and $c_u(m)$ lies in both spheres, and since $m>\pi/2$ its distance from $w$ is larger than $m$. This contradicts the choice of $m$. Branch points before the midpoint are transferred to the antipodal point, as explained in \S B.5.5.
+\item \emph{Splitting in \S B.5.5.} The splitting theorem \cite[Theorem 2.9]{BMS16} quoted there needs that the union of the round spheres of full dimension is dense in $\bd X$. This is proved in \S B.2.1 with $\pi$-convergence and cocompactness only, so it holds for $\Is(X)$. One step in the proof of the splitting theorem uses geodesic completeness of $X$ to see that $P^\perp=\{z:\ang(z,p)=\pi/2\text{ for all }p\in P\}$ is closed. Here this follows from lower semicontinuity. A limit $z$ of points of $P^\perp$ satisfies $\ang(z,p)\le\pi/2$ for all $p\in P$. Every $p\in P$ has an antipode $p^*$, which lies in $P$ because $P$ is symmetric. So $\ang(z,p)+\ang(z,p^*)\ge\pi$ gives equality.
+\item \emph{Geodesic completeness of $\tits X$ in \S B.5.6.} Let $\sigma$ be the full sphere used there and let $\zeta\in\bd X$. The set $\Ant(\zeta)\cap\sigma$ is nonempty and finite. Choose a point $\xi$ in it and a cap of full dimension around $\xi$ in $\sigma$ that contains no other antipode of $\zeta$. The Parachute Lemma \cite[Lemma 2.11]{CM15} gives a round sphere of full dimension through $\zeta$. Since $\zeta$ is arbitrary, \cite[Lemma 2.10]{CM15} shows that every geodesic in $\tits X$ can be extended.
+\end{enumerate}
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:boundary}]
+Assume (R0) to (R3). By \cref{prop:antipodal} there are minimal sets $M$ and $N$ and antipodal points $m\in M$ and $m'\in N$. We claim that $\Ant(p)\subset N$ for $p\in M$ and $\Ant(q)\subset M$ for $q\in N$. This is \cite[Lemma 2.4]{CLS26a}, and we repeat the argument because geodesic completeness is a standing assumption there. Let $p\in M$ and $q\in\Ant(p)$. For $z\in\operatorname{Dual}(q)$ a limit operator $T$ as in \cref{lem:dual}(\ref{it:pi}) for the pair $(q,z)$ satisfies $\ang(z,Tp)\le\pi-\ang(q,p)=0$, so $z=Tp\in M$. By \cref{lem:dual}(\ref{it:dualset}) and minimality $\operatorname{Dual}(q)=M$. The same holds with $M$ and $N$ exchanged. In particular $\operatorname{Dual}(m)=N$ and $\operatorname{Dual}(m')=M$. For every $z\in\bd X$ the set $M\cap\operatorname{Dual}(z)$ is closed and invariant, hence empty or equal to $M$. So all points of $M$ have the same dual points, and $\operatorname{Dual}(p)=\operatorname{Dual}(m)=N$. Since $p\in M=\operatorname{Dual}(q)$, we get $q\in\operatorname{Dual}(p)=N$. This proves the first inclusion, and the second follows by symmetry. Hence $M\cup N$ is closed and symmetric.
+
+Suppose that $M\cup N=\bd X$. Two minimal sets are equal or disjoint, and $\bd X$ is connected by \cref{prop:diameter}. So $M=N=\bd X$, and $G$ acts minimally on $\bd X$. By \cref{prop:minimal} there is a line $c$ of rank one in $X$. By minimality and \cref{lem:dual}(\ref{it:dualset}) its endpoints are $G$-dual, and \cref{lem:closing} gives an isometry of rank one in $G$, a contradiction.
+
+So $M\cup N$ is a nonempty proper closed symmetric subset. By \cref{prop:symmetric} and (R2) the space $\tits X$ is a spherical building. Its dimension is $n-1\ge1$. By (R2) and \cite[Lemma 3.2]{CM15} it is a thick irreducible spherical building.
+\end{proof}
+
+\begin{remark}
+For a discrete group $G$ that acts minimally on an irreducible non-Euclidean space $X$, the hypothesis that $G$ fixes no point of $\bd X$ holds automatically by \cite[Theorem M]{CM13}. That theorem needs a closed unimodular group, so the hypothesis cannot be dropped from our argument in general.
+\end{remark}
+
+\section{Spaces with a building at infinity}\label{sec:buildings}
+
+In this section we prove \cref{thm:building}. Spherical buildings are understood as metric spaces in the sense of Kleiner and Leeb, see \cite[Section 3.A]{CM15}. Distances in a building are measured with the Tits angle $\ang$. Recall that a thick spherical building is not empty and has no round sphere as a join factor by our conventions. So its Weyl group $W$ is a finite reflection group without nonzero fixed vectors, and its chambers are spherical simplices.
+
+\subsection{Notation and facts about buildings}
+
+Let $Z=\tits X$ be a thick spherical building with Weyl group $W$, and let $S\subset W$ be the reflections in the walls of a fixed model chamber $\Delta$. We write $\ell$ for the word length on $(W,S)$ and $w_0$ for the longest element. Dimension zero is allowed. In that case $Z$ is a set of at least three points, any two of them at Tits angle $\pi$, $\Delta$ is a point and $W=\{1,w_0\}$.
+
+The \emph{type map} $\theta:Z\to\Delta$ is $1$-Lipschitz and maps every chamber isometrically onto $\Delta$. Any two points of $Z$ lie in a common apartment. So antipodes of a point of type $s$ all have the same type, which we denote by $\operatorname{op}(s)$, and for fixed $s,s'\in\Delta$ the set
+\begin{equation}\label{eq:finite}
+\{\ang(\xi,\eta):\theta(\xi)=s,\ \theta(\eta)=s'\}\quad\text{is finite.}
+\end{equation}
+
+Let $\Ch$ be the set of chambers. For $C\in\Ch$ and $s\in\Delta$ let $C(s)$ be the point of $C$ of type $s$. For $J\subset S$ the \emph{face of type $S\setminus J$} of $\Delta$ is the intersection of $\Delta$ with the walls of the reflections in $J$, and the face of type $S\setminus J$ of $C$ is its preimage in $C$ under $\theta$. For $J=\{s\}$ we call it the panel of $C$ belonging to $s$. For $s\in S$ two chambers are called \emph{$s$-adjacent} if they have the same panel belonging to $s$. We allow equality. A gallery of type $(s_1,\dots,s_k)$ is a sequence $C_0,\dots,C_k$ such that $C_{i-1}$ and $C_i$ are $s_i$-adjacent. Let $\delta:\Ch\times\Ch\to W$ be the Weyl distance. We use the following standard facts, see \cite{Tit74} or \cite{AB08}.
+\begin{enumerate}
+\item[(B1)] If $C$ and $D$ are joined by a gallery of type $(s_1,\dots,s_k)$, then $\delta(C,D)$ is the product of a subword of $s_1\cdots s_k$. In particular $\ell(\delta(C,D))\le k$, and in case of equality $\delta(C,D)=s_1\cdots s_k$.
+\item[(B2)] If $s_1\cdots s_k$ is a reduced word for $\delta(C,D)$, then there is exactly one gallery of type $(s_1,\dots,s_k)$ from $C$ to $D$.
+\item[(B3)] Let $\delta(C,D)=w$ and $s\in S$. If $\ell(ws)>\ell(w)$, then every $D'\ne D$ that is $s$-adjacent to $D$ has $\delta(C,D')=ws$. If $\ell(ws)<\ell(w)$, then there is $D'\neq D$ that is $s$-adjacent to $D$ and has $\delta(C,D')=w$. The second statement uses that $Z$ is thick.
+\item[(B4)] $C$ and $D$ are opposite if and only if $\delta(C,D)=w_0$. Any two chambers of a thick spherical building have a common opposite \cite[Proposition 3.30]{Tit74}.
+\item[(B5)] For $J\subset S$ let $W_J$ be the subgroup generated by $J$ and $w_J$ its longest element. The residue $R=\{E:\delta(D,E)\in W_J\}$ of a chamber $D$ is a thick spherical building of type $(W_J,J)$. The chambers of $R$ are exactly the chambers that contain the face of $D$ of type $S\setminus J$. For every $E\in\Ch$ there is a unique $P\in R$ closest to $E$, and $\ell(\delta(E,F))=\ell(\delta(E,P))+\ell(\delta(P,F))$ for all $F\in R$.
+\end{enumerate}
+
+Fix a point $t$ in the interior of $\Delta$ and put $t'=\operatorname{op}(t)$, also an interior point. The map $C\mapsto C(t)$ identifies $\Ch$ with $\theta^{-1}(t)$. Two chambers $C$ and $D$ are opposite if and only if $\ang(C(t),D(t'))=\pi$.
+
+\subsection{The cone topology}
+
+For the irreducible buildings at infinity of certain cocompact groups, Caprace and Monod show that the cone topology gives a compact building \cite[Lemma 7.15]{CM15}. We need the following statements for all thick buildings.
+
+\begin{lemma}\label{lem:topology}
+\begin{enumerate}
+\item The type map $\theta$ is continuous for the cone topology on $\bd X$.
+\item With the topology of $\theta^{-1}(t)\subset\bd X$ the set $\Ch$ is compact and metrizable. For every $s\in\Delta$ the map $\Ch\to\bd X$, $C\mapsto C(s)$, is continuous. In particular the topology of $\Ch$ does not depend on $t$.
+\item Let $C_n\to C$ and $D_n\to D$ in $\Ch$. If $C_n$ and $D_n$ are joined by a gallery of a fixed type for every $n$, then so are $C$ and $D$.
+\item The set of pairs of opposite chambers is open in $\Ch\times\Ch$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\xi_n\to\xi$ in $\bd X$. Since $\Delta$ is compact, we may assume that $\theta(\xi_n)\to s$. We show $s=\theta(\xi)$. Let $\sigma$ be an apartment containing $\xi$ and let $-\xi$ be the antipode of $\xi$ in $\sigma$. Put $A_n=\Ant(\xi_n)\cap\sigma$. The sphere $\sigma$ has the dimension of $Z$, so \cite[Lemma 2.10]{CM15} and the triangle inequality show that this set is not empty and that
+\[
+\ang(\xi_n,p)=\pi-d(p,A_n)\qquad(p\in\sigma).
+\]
+All points of $A_n$ have type $\operatorname{op}(\theta(\xi_n))$, so $A_n$ has at most $|W|$ elements. After passing to a subsequence, the sets $A_n$ converge in $\sigma$ to a nonempty finite set $A$ whose points have type $\operatorname{op}(s)$. Lower semicontinuity gives
+\[
+\pi-d(p,-\xi)=\ang(\xi,p)\le\pi-d(p,A)\qquad(p\in\sigma).
+\]
+For $p=-\xi$ we get $-\xi\in A$. So $\operatorname{op}(\theta(\xi))=\operatorname{op}(s)$ and $\theta(\xi)=s$.
+
+(2) By (1) the set $\theta^{-1}(t)$ is closed in the compact metrizable space $\bd X$. Let $C_n\to C$ and let $p$ be a cluster point of $C_n(s)$. Then $\theta(p)=s$ by (1), and $\ang(C(t),p)\le\lim\ang(C_n(t),C_n(s))=d(t,s)$. Since $\theta$ is $1$-Lipschitz, equality holds, and $\theta$ maps the geodesic from $C(t)$ to $p$ isometrically onto the segment from $t$ to $s$. All points of this segment, except possibly $s$, are interior points of $\Delta$. So the geodesic does not leave $C$, and $p=C(s)$.
+
+(3) By compactness of $\Ch$ it suffices to treat galleries of length one. Two chambers $C$ and $D$ are $s$-adjacent if and only if $C(u)=D(u)$, where $u$ is an interior point of the panel of $\Delta$ belonging to $s$. If $\dim Z=0$, any two chambers are adjacent. So the assertion follows from (2).
+
+(4) Chambers $C$ and $D$ are opposite if and only if $\ang(C(t),D(t'))=\pi$. By \eqref{eq:finite} this angle takes finitely many values, all at most $\pi$. It is a lower semicontinuous function on $\Ch\times\Ch$ by (2). So the set where it equals $\pi$ is open.
+\end{proof}
+
+For $C\in\Ch$ let $\Opp(C)\subset\Ch$ be the open set of chambers opposite to $C$.
+
+\subsection{Contraction}
+
+The next lemma is a case of the $\pi$-convergence theorem of Papasoglu and Swenson \cite[Lemma 19]{PS09}. We include a proof because the isometries need not generate a discrete group.
+
+\begin{lemma}\label{lem:contraction}
+Let $g_n$ be isometries of a proper CAT(0) space $X$ with $g_no\to\xi\in\bd X$ and $g_n^{-1}o\to\eta\in\bd X$. If $p_n\to p$ in $\bd X$ and $\ang(p,\eta)=\pi$, then $g_np_n\to\xi$.
+\end{lemma}
+
+\begin{proof}
+For $z\in X\cup\bd X$ let $z(r)$ be the point at distance $r$ from $o$ on the segment or ray from $o$ to $z$. Put $x_n=g_n^{-1}o$ and let $0<\varepsilon<\pi$. The comparison angle at $o$ between $\eta(s)$ and $p(s)$ tends to $\ang(\eta,p)=\pi$ as $s\to\infty$. Fix $s$ such that it is larger than $\pi-\varepsilon$. Since $x_n(s)\to\eta(s)$ and $p_n(s)\to p(s)$, for all large $n$ the comparison angle at $o$ between $x_n(s)$ and $p_n(s)$ is larger than $\pi-\varepsilon$. Comparison angles are monotone, so the comparison angle at $o$ between $x_n$ and $p_n(r)$ is larger than $\pi-\varepsilon$ for all $r\ge s$. Hence the comparison angle at $x_n$ between $o$ and $p_n(r)$ is smaller than $\varepsilon$. Apply $g_n$. The comparison angle at $o$ between $g_no$ and $g_n(p_n(r))$ is smaller than $\varepsilon$, and $g_n(p_n(r))\to g_np_n$ as $r\to\infty$. For fixed $R$ and all large $n$ we let $r\to\infty$ and obtain
+\[
+d\bigl((g_no)(R),(g_np_n)(R)\bigr)\le 2R\sin(\varepsilon/2).
+\]
+As $g_no\to\xi$ and $\varepsilon$ is arbitrary, $g_np_n\to\xi$.
+\end{proof}
+
+Let now $G$ be as in \cref{thm:building}. Every isometry of $X$ maps chambers to chambers, because the chambers of a thick building are determined by its metric, see \cite[Proposition 3.7.1 and Corollary 3.7.4]{KL97} and \cite[Lemma 3.1]{CM15}, and it induces an isometry of the simplex $\Delta$. Let $G_0$ be the normal subgroup of finite index in $G$ that acts trivially on $\Delta$. Then $G_0$ preserves $\theta$ and $\delta$. Its limit set is $\bd X$, since each orbit of $G$ is a finite union of sets at finite Hausdorff distance from orbits of $G_0$.
+
+We say that a sequence $(g_n)$ in $G_0$ \emph{leads from $D$ to $C$}, for $C,D\in\Ch$, if
+\[
+g_no\to C(t)\quad\text{and}\quad g_n^{-1}o\to D(t').
+\]
+
+\begin{lemma}\label{lem:leads}
+\begin{enumerate}
+\item If $(g_n)$ leads from $D$ to $C$, then $g_nE_n\to C$ whenever $E_n\to E\in\Opp(D)$, and $g_n^{-1}E_n\to D$ whenever $E_n\to E\in\Opp(C)$. For $h,k\in G_0$ the sequence $(hg_nk)$ leads from $k^{-1}D$ to $hC$.
+\item For every $D\in\Ch$ there is a sequence leading from $D$ to some chamber. For every $C\in\Ch$ there is a sequence leading from some chamber to $C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $E\in\Opp(D)$, then $E(t)$ is antipodal to $D(t')$. By \cref{lem:contraction} $g_n(E_n(t))\to C(t)$, which means $g_nE_n\to C$. For the second assertion use the points $E_n(t')$. The last assertion is clear, because $g_nko$ stays at bounded distance from $g_no$.
+
+(2) Let $D\in\Ch$. Since the limit set of $G_0$ is $\bd X$, there are $g_n\in G_0$ with $g_n^{-1}o\to D(t')$. After passing to a subsequence $g_no\to\xi\in\bd X$. Choose $E\in\Opp(D)$. By \cref{lem:contraction} $g_n(E(t))\to\xi$, so $\theta(\xi)=t$ by \cref{lem:topology}(1), and $\xi=C(t)$ for a chamber $C$. The second assertion follows by exchanging $t$ and $t'$ and passing to inverses.
+\end{proof}
+
+\subsection{The minimal set}
+
+\begin{lemma}\label{lem:minimalset}
+There is a unique minimal nonempty closed $G_0$-invariant subset $M$ of $\Ch$. It is $G$-invariant. For all $D\in M$ and $C\in\Ch$ there is a sequence in $G_0$ leading from $D$ to $C$.
+\end{lemma}
+
+\begin{proof}
+Minimal sets exist by compactness. Let $M_1$ and $M_2$ be minimal and let $D_i\in M_i$. By (B4) there is $D\in\Ch$ opposite to $D_1$ and $D_2$. Let $(g_n)$ lead from $D$ to $C$. Then $g_nD_1\to C$ and $g_nD_2\to C$, so $C\in M_1\cap M_2$ and $M_1=M_2$. As $G_0$ is normal in $G$, each $gM$ with $g\in G$ is again a minimal closed $G_0$-invariant set, so $gM=M$.
+
+Fix $C\in\Ch$. The set of all $D$ such that some sequence leads from $D$ to $C$ is not empty and $G_0$-invariant by \cref{lem:leads}. It is closed by a diagonal argument. So it contains $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixedpoint}
+If $M$ contains no pair of opposite chambers, then $G$ fixes a point of $\bd X$.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be the maximum of $\ell(\delta(D,E))$ over $D,E\in M$. By assumption and (B4) $L<\ell(w_0)$. If $L=0$, then $M$ consists of a single chamber. It is preserved by $G$, and so is its circumcenter, which is unique because any two points of a chamber have distance at most $\pi/2$. So let $L\ge1$. For $w\in W$ put $S_w(D)=\{F\in\Ch:\delta(D,F)=w\}$.
+
+\emph{Step 1. For every $D\in M$ there is $E\in M$ with $\ell(\delta(D,E))=L$.} The set of $D\in M$ such that $\ell(\delta(D,E))\le L-1$ for all $E\in M$ is $G_0$-invariant. It is closed by \cref{lem:topology}(3), since there are only finitely many gallery types of length at most $L-1$. It is not all of $M$, so it is empty.
+
+\emph{Step 2. Let $D,E\in M$ and let $w=\delta(D,E)$ have length $L$. Then $S_w(D)\subset M$.} Let $F\in S_w(D)$ and put $v=w^{-1}w_0$, so that $\ell(v)=\ell(w_0)-L$. Choose $C$ with $\delta(F,C)=v$ and $D'$ with $\delta(E,D')=v$. Since $\ell(w)+\ell(v)=\ell(wv)$, we have $\delta(D,C)=wv=w_0$ and $\delta(D,D')=w_0$. By \cref{lem:minimalset} some sequence $(g_n)$ leads from $D$ to $C$. Then $g_nD'\to C$, and after passing to a subsequence $g_nE\to E'\in M$. By \cref{lem:topology}(3) the chambers $E'$ and $C$ are joined by a gallery whose type is a reduced word for $v$. Hence $\ell(\delta(E',C))\le\ell(v)$. Also $\ell(\delta(D,E'))\le L$. As $C$ is opposite to $D$,
+\[
+\ell(w_0)=\ell(\delta(D,C))\le\ell(\delta(D,E'))+\ell(\delta(E',C))\le L+\ell(v)=\ell(w_0).
+\]
+So equality holds everywhere. By (B1) $\delta(E',C)=v$. The lengths add, so $\delta(D,E')=w_0v^{-1}=w$. Now $F$ and $E'$ both lie on galleries from $D$ to $C$ whose type is a fixed reduced word for $w$ followed by a fixed reduced word for $v$. By (B2) $E'=F$, so $F\in M$.
+
+\emph{Step 3. The element $w$ of Step 2 is $w_J$ for some $J\subset S$ with $J\neq S$.} Let $F\in S_w(D)$. Then $F\in M$ by Step 2. By Steps 1 and 2, applied to $F$ in place of $D$, there is $w'$ of length $L$ with $S_{w'}(F)\subset M$. We do not know yet that $w'=w$. Let $s_1\cdots s_L$ be a reduced word for $w'$. By (B3) we can choose $F=F_0,F_1,\dots,F_L$ such that $F_i\ne F_{i-1}$ is $s_i$-adjacent to $F_{i-1}$ and
+\[
+\delta(D,F_i)=\begin{cases}\delta(D,F_{i-1})s_i&\text{if this element is longer than }\delta(D,F_{i-1}),\\ \delta(D,F_{i-1})&\text{otherwise.}\end{cases}
+\]
+Since $s_1\cdots s_L$ is reduced, $\delta(F,F_L)=w'$. So $F_L\in M$ and $\ell(\delta(D,F_L))\le L=\ell(w)$. Hence the length never increased, that is, $\delta(D,F_i)=w$ and $\ell(ws_i)<\ell(w)$ for all $i$. Let $J=\{s_1,\dots,s_L\}$. Every element of $J$ shortens $w$ from the right, so $w=uw_J$ with $\ell(w)=\ell(u)+\ell(w_J)$ by the standard decomposition of $W$ into cosets of $W_J$ \cite[Section 2.3]{AB08}. As $w'\in W_J$, we get $\ell(w_J)\ge\ell(w')=L=\ell(w)$. So $u=1$ and $w=w_J$. Finally $J\ne S$ because $\ell(w)<\ell(w_0)$.
+
+\emph{Step 4. $M$ is contained in the $J$-residue $R$ of $D$.} Let $E_1\in M$ and let $P\in R$ be the chamber of $R$ closest to $E_1$. By (B4), applied to the thick building $R$, there is $F\in R$ opposite in $R$ to both $D$ and $P$. Then $\delta(D,F)=w_J=w$, so $F\in M$ by Step 2, and by (B5)
+\[
+L\ge\ell(\delta(E_1,F))=\ell(\delta(E_1,P))+\ell(w_J)=\ell(\delta(E_1,P))+L .
+\]
+So $E_1=P\in R$.
+
+\emph{Step 5. Conclusion.} Let $\tau$ be the face of $D$ of type $S\setminus J$. It is not empty, and it is a face of every chamber in $R$, hence of every chamber in $M$. For $g\in G$ the simplex $g\tau$ is a face of every chamber in $gM=M$, in particular of $D$. Let $V$ be the set of all vertices of the simplices $g\tau$, $g\in G$. It is a nonempty $G$-invariant set of vertices of $D$. So $G$ preserves the face of $D$ spanned by $V$. Any two points of a chamber have distance at most $\pi/2$, so this face has circumradius less than $\pi/2$ and a unique circumcenter. The group $G$ fixes it.
+\end{proof}
+
+\subsection{Free subgroups}
+
+\begin{lemma}\label{lem:generic}
+Suppose that $M$ contains a pair of opposite chambers. Then for all $C_1,\dots,C_r\in\Ch$ there is $E\in M$ that is opposite to each of $C_1,\dots,C_r$.
+\end{lemma}
+
+\begin{proof}
+Let first $r=1$. The set of all $C\in\Ch$ such that $M\cap\Opp(C)=\varnothing$ is closed and $G_0$-invariant. If it is not empty, it contains $M$ by \cref{lem:minimalset}, contrary to the assumption.
+
+Let $r\ge2$ and let $Q\subset\Ch^r$ be the set of all $r$-tuples for which the assertion fails. It is $G_0$-invariant, and it is closed by \cref{lem:topology}(4). Suppose that $(C_1,\dots,C_r)\in Q$. We claim that $Q$ contains a tuple with all entries equal. Suppose that the first $i$ entries are equal to a chamber $C$, where $1\le i<r$. By (B4) there is $D$ opposite to $C$ and $C_{i+1}$. Let $(g_n)$ lead from $D$ to $C'$. After passing to a subsequence the tuples $(g_nC_1,\dots,g_nC_r)$ converge to an element of $Q$ whose first $i+1$ entries are equal to $C'$. The claim follows by induction. So there is $C$ with $M\cap\Opp(C)=\varnothing$, which contradicts the case $r=1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:building}]
+Suppose that $G$ fixes no point of $\bd X$. By \cref{prop:fixedpoint} $M$ contains a pair of opposite chambers. Choose $D\in M$ and $C\in M$. By \cref{lem:minimalset} there is a sequence $(g_n)$ in $G_0$ leading from $D$ to $C$. The $G_0$-orbits of $C$ and $D$ are dense in $M$. By \cref{lem:generic}, and since being opposite is an open condition, we can choose successively
+\begin{itemize}
+\item $k_1\in G_0$ such that $A_1=k_1C$ is opposite to $A_2=D$,
+\item $k_2\in G_0$ such that $A_3=k_2C$ is opposite to $A_1$ and $A_2$,
+\item $h\in G_0$ such that $A_4=h^{-1}D$ is opposite to $A_1$, $A_2$ and $A_3$,
+\item $E\in M$ opposite to $A_1,A_2,A_3$ and $A_4$.
+\end{itemize}
+By \cref{lem:leads}(1) the sequence $a_n=k_1g_n$ leads from $A_2$ to $A_1$, and the sequence $b_n=k_2g_nh$ leads from $A_4$ to $A_3$. Choose compact neighbourhoods $U_i$ of $A_i$ in $\Ch$ such that $E\notin U_i$ and every chamber in $U_i$ is opposite to $A_j$ for all $j\neq i$. The set $\{E\}\cup U_1\cup U_3\cup U_4$ is a compact subset of $\Opp(A_2)$. By \cref{lem:leads}(1) and compactness, for all large $n$ the element $a=a_n$ maps it into $U_1$. In the same way we obtain, for $n$ large, $a=a_n$ and $b=b_n$ with
+\begin{align*}
+a(\{E\}\cup U_1\cup U_3\cup U_4)&\subset U_1, & a^{-1}(\{E\}\cup U_2\cup U_3\cup U_4)&\subset U_2,\\
+b(\{E\}\cup U_1\cup U_2\cup U_3)&\subset U_3, & b^{-1}(\{E\}\cup U_1\cup U_2\cup U_4)&\subset U_4.
+\end{align*}
+So every nontrivial reduced word in $a^{\pm1}$ and $b^{\pm1}$ maps $E$ into one of the sets $U_i$. As $E\notin U_i$, the word is not the identity. Hence $a$ and $b$ generate a free group of rank two.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:main}
+
+\subsection{Reduction to one irreducible factor}
+
+\begin{lemma}\label{lem:splitting}
+Let $G$ be a group acting cocompactly by isometries on an unbounded proper CAT(0) space $X$. There is a nonempty closed convex $G$-invariant subset $X'\subset X$ on which $G$ acts minimally and which splits as
+\[
+X'=\RR^m\times X_1\times\dots\times X_k ,\qquad m,k\ge 0,
+\]
+where every $X_i$ is an irreducible unbounded CAT(0) space not isometric to $\RR$. A subgroup $G_0$ of finite index in $G$ preserves the splitting. For every $i$ the image $G_i$ of $G_0$ in $\Is(X_i)$ acts cocompactly and minimally on $X_i$. If moreover $G$ acts properly discontinuously, then no subgroup of finite index in $G_i$ fixes a point of $\bd X_i$.
+\end{lemma}
+
+\begin{proof}
+A decreasing family of nonempty closed convex $G$-invariant subsets has nonempty intersection, because each member meets a fixed compact set. So a minimal one, $X'$, exists by Zorn's lemma. The action of $G$ on $X'$ is cocompact, and it is properly discontinuous if the action on $X$ is. The Tits boundary of $X'$ has finite dimension by \cite[Theorem C]{Kle99}. A minimal cocompact action is boundary-minimal by \cite[Proposition 1.5]{CM09}, that is, no proper closed convex subset of $X'$ has full boundary. By \cite[Theorem 1.9]{CM09} there is a canonical splitting of the stated form, with irreducible factors different from a point and from $\RR$, which every isometry preserves up to a permutation of isometric factors. Let $G_0$ be the kernel of the permutation action of $G$ on the factors.
+
+Every subgroup $G'$ of finite index in $G$ acts minimally on $X'$. Indeed, let $Y\subset X'$ be nonempty, closed, convex and $G'$-invariant. The convex function $d(\cdot,Y)$ is $G'$-invariant, hence bounded, since $G'$ acts cocompactly. A bounded convex function on a ray is nonincreasing, so every ray starting in $Y$ stays in $Y$. Hence $\bd Y=\bd X'$, and $Y=X'$ by boundary-minimality. It follows that the image $G'_i$ of $G'\le G_0$ in $\Is(X_i)$ acts minimally on $X_i$, since the preimage in $X'$ of a closed convex $G'_i$-invariant subset of $X_i$ is closed, convex and $G'$-invariant. It clearly acts cocompactly. A bounded factor $X_i$ would have a circumcenter fixed by $G_i$, contrary to minimality. So every $X_i$ is unbounded.
+
+Finally let $G$ act properly discontinuously and suppose that a subgroup of finite index in $G_i$ fixes $\xi\in\bd X_i$. Its preimage $G'$ in $G_0$ has finite index in $G$ and fixes $\xi$, viewed as a point of $\bd X'$. The image of $G'$ in $\Is(X')$ is discrete, hence closed and unimodular, and it acts cocompactly and minimally. By \cite[Theorem M]{CM13} its fixed points at infinity lie in the boundary of the Euclidean factor $\RR^m$, a contradiction.
+\end{proof}
+
+\subsection{Rank one isometries}
+
+The following lemma is well known, see \cite[Lemma 4.3]{Lin18}, \cite[Proposition 3.4]{CF10} and \cite[Appendix]{KOP24}. We include the short proof because the group is not assumed to be discrete.
+
+\begin{lemma}\label{lem:rankone}
+Let $Y$ be a proper CAT(0) space and let $G\le\Is(Y)$. Suppose that $G$ contains an isometry $g$ of rank one and that no subgroup of finite index in $G$ fixes a point of $\bd Y$. Then $G$ contains a nonabelian free subgroup.
+\end{lemma}
+
+\begin{proof}
+Put $\overline Y=Y\cup\bd Y$. Let $g^+$ and $g^-$ be the attracting and the repelling endpoint of an axis of $g$, and put $A=\{g^+,g^-\}$. For all neighbourhoods $U^-$ of $g^-$ and $U^+$ of $g^+$ in $\overline Y$ there is $N$ with
+\[
+g^{n}(\overline{Y}\setminus U^-)\subset U^+,\qquad g^{-n}(\overline{Y}\setminus U^+)\subset U^-\qquad(n\ge N),
+\]
+by \cite[Lemma III.3.3]{Bal95}. This needs no discreteness.
+
+The $G$-orbit of each point of $A$ is infinite, because the stabilizer of a point with finite orbit has finite index in $G$. The set of $h\in G$ with $hA\cap A\ne\varnothing$ is the union of the four sets $\{h: h\alpha=\beta\}$ with $\alpha,\beta\in A$. Each of them is empty or a coset of the stabilizer of $\alpha$, which has infinite index. A group is not a finite union of cosets of subgroups of infinite index \cite{Neu54}. So there is $h\in G$ with $hA\cap A=\varnothing$.
+
+Now $g$ and $g'=hgh^{-1}$ are rank one isometries with disjoint endpoint sets $A$ and $hA$. Choose pairwise disjoint neighbourhoods in $\overline Y$ of the four points of $A\cup hA$ whose union is not $\overline Y$. By the displayed dynamics and the ping-pong lemma, $g^n$ and $g'^n$ generate a free group of rank two for all large $n$.
+\end{proof}
+
+\subsection{Irreducible spaces}
+
+The following lemma is \cite[Proposition 2.13]{CM15}. The proof in \cite[Proposition III.10]{Cap14}, to which \cite{CM15} refers, uses the intersection of two horoballs. In general one has to intersect more horoballs. For instance, let $\RR^3=\RR^2\times\RR$. Two opposite horoballs centred at points of $\bd\RR^2$ meet in a slab, whose boundary is a circle and not $\bd\RR$. So we include a complete argument.
+
+\begin{lemma}\label{lem:join}
+Let $Y$ be an unbounded proper CAT(0) space on which a group acts cocompactly and minimally by isometries. Suppose that $\tits Y$ is a spherical join of two nonempty subsets $A$ and $B$. Then $Y$ is isometric to a product $Y_1\times Y_2$ with $\bd Y_1=A$ and $\bd Y_2=B$.
+\end{lemma}
+
+\begin{proof}
+The Tits boundary of $Y$ has finite dimension \cite[Theorem C]{Kle99}, so $Y$ is boundary-minimal by \cite[Proposition 1.5]{CM09}. Every point of $\bd Y$ has an antipode \cite[Lemma 2.16]{CM15}. By the formula for the metric of a spherical join, an antipode of a point of $A$ lies in $A$, and an antipode of a point of $B$ lies in $B$. If $\xi\in\bd Y$ is not in $A$, then $\xi$ has a component $b\in B$, and $\ang(\xi,b^*)>\pi/2$ for an antipode $b^*\in B$ of $b$. Hence
+\[
+A=\{\xi\in\bd Y:\ang(\xi,\beta)\le\pi/2\text{ for all }\beta\in B\}.
+\]
+For $\beta\in B$ let $b_\beta$ be the Busemann function of $\beta$ with $b_\beta(o)=0$, and let $Q$ be the intersection of the horoballs $\{b_\beta\le0\}$ over all $\beta\in B$. It is closed, convex and contains $o$. Along a ray from $o$ to $\xi$ the convex function $b_\beta$ has asymptotic slope $-\cos\ang(\xi,\beta)$. So this ray stays in $\{b_\beta\le0\}$ if and only if $\ang(\xi,\beta)\le\pi/2$, and therefore $\bd Q=A$.
+
+Every point of $A$ has an antipode in $A$, so the intrinsic circumradius of $A$ is $\pi$. By \cite[Proposition 3.6]{CM09} there is a closed convex subset $C\subset Y$ that is minimal among those with boundary $A$, and the union $U$ of all such minimal subsets is closed, convex and splits as $U=C\times C'$.
+
+Let $\beta\in B$. All directions in $\bd C=A$ have angle $\pi/2$ with $\beta$. So $b_\beta$ is nonincreasing along every ray in $C$, and every nonempty set $\{y\in C:b_\beta(y)\le s\}$ has boundary $A$. By minimality of $C$ the function $b_\beta$ is constant on $C$. For $t\ge0$ let $\varphi_t$ move each point of $C$ by the distance $t$ along the ray to $\beta$. The map $\varphi_t$ does not increase distances. Since $b_\beta$ is $1$-Lipschitz and drops by $t$ along these rays, each $y\in C$ is a point of $C$ closest to $\varphi_t(y)$. So the projection to $C$, which does not increase distances, is a left inverse of $\varphi_t$. Hence $\varphi_t$ is an isometry onto a closed convex set $\varphi_t(C)$, which has boundary $A$ and is minimal with this property, as $C$ is. So $\varphi_t(C)\subset U$ for all $t\ge0$, and $\beta\in\bd U$.
+
+Thus $A\cup B\subset\bd U$. As $\tits U$ is the spherical join of $\bd C=A$ and $\bd C'$, and points of $A$ have antipodes in $A$, a point of $\bd U$ at angle $\pi/2$ from all points of $A$ lies in $\bd C'$. So $B\subset\bd C'$. Every point of $\bd Y$ lies on a Tits geodesic of length $\pi/2$ from a point of $A$ to a point of $B$. This geodesic is unique, and it lies in $\bd U$, because $\tits U$ is the join of $A$ and $\bd C'$. Hence $\bd U=\bd Y$. By boundary-minimality $U=Y$, and $\bd C'=B$.
+\end{proof}
+
+\begin{proposition}\label{prop:factor}
+Let $Y$ be an irreducible unbounded proper CAT(0) space and let $G\le\Is(Y)$ act cocompactly and minimally on $Y$, not necessarily discretely. Suppose that no subgroup of finite index in $G$ fixes a point of $\bd Y$. Then $G$ contains a nonabelian free subgroup.
+\end{proposition}
+
+\begin{proof}
+If $G$ contains an isometry of rank one, \cref{lem:rankone} applies. Otherwise \cref{thm:boundary} shows that $\tits Y$ is a nontrivial spherical join or a thick irreducible spherical building of dimension at least one. In the first case $Y$ would split as a product of two unbounded spaces by \cref{lem:join}, contrary to irreducibility. In the second case the limit set of $G$ is $\bd Y$ because the action is cocompact, and \cref{thm:building} gives a nonabelian free subgroup of $G$.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $\Gamma$ act geometrically on the proper CAT(0) space $X$. If $X$ is bounded, then $\Gamma$ is finite. Let $X$ be unbounded and apply \cref{lem:splitting} with $G=\Gamma$. If $k=0$, then $\Gamma$ acts geometrically on $\RR^m$. By Bieberbach's theorem $\Gamma$ is an extension of a virtually abelian group by a finite group, and it is finitely generated. Hence it is virtually abelian. If $k\ge1$, then \cref{prop:factor} applies to the action of $\Gamma_1$ on $X_1$ by the last assertion of \cref{lem:splitting}. So $\Gamma_1$ contains a nonabelian free subgroup. Free groups lift along surjections, so $\Gamma$ contains one as well.
+\end{proof}
+
+\begin{corollary}\label{cor:equivalent}
+For a CAT(0) group $\Gamma$ the following are equivalent.
+\begin{enumerate}
+\item $\Gamma$ is virtually abelian.
+\item $\Gamma$ is amenable.
+\item $\Gamma$ contains no nonabelian free subgroup.
+\item $\Gamma$ does not have exponential growth.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+CAT(0) groups are finitely generated. Virtually abelian groups are amenable, and if they are finitely generated they have polynomial growth. A group containing a nonabelian free subgroup is not amenable, and if it is finitely generated it has exponential growth. So (1) implies (2) and (4), each of these implies (3), and (3) implies (1) by \cref{thm:main}.
+\end{proof}
+
+\section{Cocompact groups that need not be discrete}\label{sec:cocompact}
+
+In this section we prove \cref{thm:cocompact}. We begin with some comments. Let $X$ be a proper CAT(0) space with a cocompact isometry group. Caprace and Monod \cite{CM13} split the Tits alternative for subgroups $G\le\Is(X)$ into two questions. Does every nonamenable subgroup contain a nonabelian free group? What is the structure of the amenable subgroups? They answer the second question completely \cite[Theorem A]{CM13}. \Cref{thm:cocompact} says that a subgroup which acts cocompactly contains a nonabelian free group if its closure is not amenable. In particular, if $H\le\Is(X)$ is a closed group that acts cocompactly and is not amenable, then $H$ and all its dense subgroups contain nonabelian free groups, since a dense subgroup of $H$ acts cocompactly as well.
+
+It is not enough to assume that $G$ itself is not amenable as an abstract group. There are finitely generated, residually finite torsion groups that are not amenable. For instance, let $p$ be a prime and let $G$ be the image of a torsion Golod--Shafarevich group with respect to $p$ in its pro-$p$ completion. The existence of such torsion groups goes back to Golod \cite{Gol64}. Then $G$ is a finitely generated dense subgroup of a Golod--Shafarevich pro-$p$ group, and such subgroups are not amenable \cite[Theorem A.9]{Ers11}. The group $G$ acts faithfully by isometries on the rooted tree of cosets of a decreasing sequence of normal subgroups of finite index with trivial intersection. If the edges at level $n$ have length $2^{-n}$, then the completion of the tree is a compact CAT(0) space. So $G$ acts cocompactly on it, and $G$ contains no free group. Its closure is compact.
+
+If $G$ is discrete, then $G$ is closed, and the two cases of \cref{thm:cocompact} exclude each other. In general they do not. A nonabelian free subgroup of $\mathrm{SO}(3)$ acts cocompactly on the closed unit ball in $\RR^3$, and its closure is compact. In the second case of \cref{thm:cocompact} the closure $H$ of $G$ is described by \cite[Theorem A]{CM13}. Its identity component $H^\circ$ is soluble-by-compact, the product of $H^\circ$ with the locally elliptic radical of $H$ is open in $H$, and the quotient of $H$ by this product is virtually soluble.
+
+For discrete groups \cref{thm:cocompact} gives \cref{thm:main} again. If $\Gamma$ acts geometrically on $X$ and contains no nonabelian free group, then its image in $\Is(X)$ is closed and hence amenable. So $\Gamma$ is amenable, and amenable CAT(0) groups are virtually abelian by \cite[Corollary B]{AB98}. The proof in \cref{sec:main} uses less.
+
+\medskip
+The proof uses transverse spaces. For $\xi\in\bd X$ the \emph{transverse space} $X_\xi$ is the metric completion of the space of rays pointing to $\xi$, where the distance of two rays is the infimum of the distances of their points. It is a CAT(0) space on which the stabilizer $\Is(X)_\xi$ acts by isometries. A \emph{refining sequence} is a sequence $(\xi_1,\dots,\xi_k)$ with $\xi_1\in\bd X$ and $\xi_{i+1}\in\bd X_{\xi_1,\dots,\xi_i}$. For $k=0$ the space $X_{\xi_1,\dots,\xi_k}$ is $X$. A \emph{refined flat} is a flat in one of the spaces $X_{\xi_1,\dots,\xi_k}$. Its stabilizer is the group of all isometries of $X$ that fix $\xi_1,\dots,\xi_k$ successively and preserve the flat. We use the following results of \cite{CM13} for a proper CAT(0) space $X$ with a cocompact isometry group. Such a space has bounded geometry.
+\begin{enumerate}
+\item[(T1)] The spaces $X_{\xi_1,\dots,\xi_k}$ are proper, and the length $k$ of refining sequences is bounded \cite[Proposition 3.3(iii),(iv)]{CM13}.
+\item[(T2)] If a subgroup of $\Is(X)$ acts cocompactly on $X$ and fixes $\xi_1,\dots,\xi_k$, then it acts cocompactly on $X_{\xi_1,\dots,\xi_k}$ \cite[Proposition 3.3(v)]{CM13}.
+\item[(T3)] The stabilizer in $\Is(X)$ of a refined flat is closed and amenable \cite[Theorem F]{CM13}. A flat may be a point. In this case see also \cite[Corollary 4.5]{CM13}.
+\end{enumerate}
+In \cite[Proposition 3.3]{CM13} the case $k=1$ is stated. The general case follows by induction on $k$, because bounded geometry passes from $X$ to $X_\xi$ by part (iii), and part (v) holds for all subgroups, closed or not.
+
+\begin{proposition}\label{prop:nofixed}
+Let $Y$ be a proper CAT(0) space and let $G$ be a group acting cocompactly on $Y$ by isometries. Suppose that no subgroup of finite index in $G$ fixes a point of $\bd Y$. Then $G$ contains a nonabelian free subgroup or preserves a flat in $Y$.
+\end{proposition}
+
+\begin{proof}
+If $Y$ is bounded, $G$ fixes the circumcenter of $Y$. Let $Y$ be unbounded and let $Y'=\RR^m\times Y_1\times\dots\times Y_k$, $G_0$ and $G_i$ be as in \cref{lem:splitting}. If $k=0$, then $Y'$ is a flat preserved by $G$. Let $k\ge1$. If a subgroup of finite index in $G_1$ fixed a point of $\bd Y_1$, then its preimage in $G_0$ would be a subgroup of finite index in $G$ fixing a point of $\bd Y_1\subset\bd Y'\subset\bd Y$, contrary to the assumption. So $G_1$ contains a nonabelian free subgroup by \cref{prop:factor}, and it lifts to $G_0\le G$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cocompact}]
+Consider all pairs consisting of a subgroup $G'$ of finite index in $G$ and a refining sequence $(\xi_1,\dots,\xi_k)$, $k\ge0$, of points fixed by $G'$. By (T1) there is such a pair with $k$ maximal. Put $Y=X_{\xi_1,\dots,\xi_k}$. The group $G'$ acts cocompactly on $X$, so by (T1) and (T2) $Y$ is proper and $G'$ acts cocompactly on $Y$. No subgroup $G''$ of finite index in $G'$ fixes a point $\xi_{k+1}\in\bd Y$, because otherwise $G''$ and $(\xi_1,\dots,\xi_{k+1})$ would contradict the maximality of $k$. By \cref{prop:nofixed} $G'$ contains a nonabelian free subgroup or preserves a flat in $Y$. In the second case $G'$ lies in the stabilizer of a refined flat, and the closure of $G'$ in $\Is(X)$ is amenable by (T3). It has finite index in the closure of $G$, which is therefore amenable.
+\end{proof}
+
+\section{Subgroups that satisfy a law}\label{sec:laws}
+
+In this section we prove \cref{thm:laws}. The case of powers of a single element is the block-swap lemma of Hou, Izeki, Ji, Karlsson and Wu \cite[Lemma 3.2]{HIJKW26}, which holds for all finitely supported probability measures. For symmetric measures the same idea works for words in two elements.
+
+Let $G$ be a group acting by isometries on a CAT(0) space $(X,d)$ with base point $o$. Let $\mu$ be a finitely supported symmetric probability measure on $G$ and let $w_n$ be the random walk with law $\mu^{*n}$. The \emph{drift} is $\ell=\lim_n \frac1n\EE\, d(o,w_n o)$. By Kingman's theorem $\frac1n d(o,w_n o)\to\ell$ in probability.
+
+\begin{proposition}\label{prop:blocks}
+If $\ell>0$, then for every $N$ there are $a,b\in G$ such that no nontrivial reduced word of length at most $N$ in $a^{\pm1},b^{\pm1}$ fixes $o$.
+\end{proposition}
+
+\begin{proof}
+For $m\ge1$ let $s_1,\dots,s_4$ be independent random elements with law $\mu^{*m}$, and put
+\[
+a=s_1s_2^{-1},\qquad b=s_3s_4^{-1}.
+\]
+Since $\mu$ is symmetric, $a$, $b$ and all $s_i^{-1}s_j$ with $i\ne j$ have law $\mu^{*2m}$. So the quantities
+\[
+\tfrac1m d(o,s_i o),\qquad \tfrac1m d(s_i o,s_j o)\ (i\neq j),\qquad \tfrac1m d(o,ao),\qquad \tfrac1m d(o,bo)
+\]
+converge in probability, as $m\to\infty$, to $\ell$, $2\ell$, $2\ell$ and $2\ell$ respectively. Hence there are $m_k\to\infty$ and deterministic $s_i^{(k)}\in G$ for which all these quantities, formed with $m=m_k$, converge to the same limits. Let $a_k$ and $b_k$ be the corresponding elements.
+
+Every letter $x\in\{a^{\pm1},b^{\pm1}\}$ has the form $x=p\,q^{-1}$, where the pair of symbols $(p,q)$ is $(s_1,s_2)$, $(s_2,s_1)$, $(s_3,s_4)$ or $(s_4,s_3)$. Let $x_1x_2\cdots x_r$ be a nontrivial reduced word with $x_i=p_iq_i^{-1}$. That the word is reduced means exactly that the symbols $q_i$ and $p_{i+1}$ are different for $1\le i<r$. Define points of $X$, depending on $k$, by
+\[
+P_{2i}=x_1\cdots x_i\,o\quad(0\le i\le r),\qquad P_{2i+1}=x_1\cdots x_i\,p_{i+1}\,o\quad(0\le i<r).
+\]
+Then
+\begin{align*}
+d(P_{2i},P_{2i+1})&=d(o,p_{i+1}o), & d(P_{2i+1},P_{2i+2})&=d(p_{i+1}o,p_{i+1}q_{i+1}^{-1}o)=d(o,q_{i+1}o),\\
+d(P_{2i},P_{2i+2})&=d(o,x_{i+1}o), & d(P_{2i-1},P_{2i+1})&=d(q_{i}o,p_{i+1}o).
+\end{align*}
+For the last equality note that $P_{2i-1}=x_1\cdots x_{i-1}p_i o=x_1\cdots x_i q_i o$. After division by $m_k$ the distances between consecutive points converge to $\ell$, and those between $P_{j-1}$ and $P_{j+1}$ converge to $2\ell$.
+
+Let $(X_\omega,d_\omega)$ be the ultralimit of the pointed spaces $(X,\frac1{m_k}d,o)$ for a nonprincipal ultrafilter $\omega$. It is a CAT(0) space. The points $P_j$ define points $\bar P_j\in X_\omega$ with $d_\omega(\bar P_{j-1},\bar P_j)=\ell$ and $d_\omega(\bar P_{j-1},\bar P_{j+1})=2\ell$. So the broken geodesic through $\bar P_0,\dots,\bar P_{2r}$ is a local geodesic, hence a geodesic, and $d_\omega(\bar P_0,\bar P_{2r})=2r\ell>0$. Therefore $x_1\cdots x_r o\ne o$ for $\omega$-almost every $k$. There are only finitely many reduced words of length at most $N$, so one $k$ serves for all of them.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:laws}]
+Let $\Gamma$ act geometrically on the proper CAT(0) space $X$ and let $H\le\Gamma$ be not virtually abelian. Amenable subgroups of $\Gamma$ are virtually abelian by Adams and Ballmann \cite[Corollary B]{AB98}, see also Caprace \cite[Corollary 1.3]{Cap09}. So $H$ is not amenable, and it has a finitely generated subgroup $H'$ that is not amenable. Let $\mu$ be the uniform measure on a finite symmetric generating set of $H'$ containing the identity.
+
+By Kesten's theorem there is $\rho<1$ with $\mu^{*n}(h)\le\rho^n$ for all $h\in H'$ and $n\ge1$. Since $\Gamma$ acts geometrically, there are $C,v>0$ with $|\{\gamma\in\Gamma:d(o,\gamma o)\le R\}|\le Ce^{vR}$ for all $R\ge0$. Hence
+\[
+\PP\bigl(d(o,w_no)\le cn\bigr)\le Ce^{vcn}\rho^n\longrightarrow0
+\]
+whenever $0<c<\log(1/\rho)/v$, and the drift satisfies $\ell\ge c>0$. \Cref{prop:blocks} gives the first assertion. If $H$ satisfies a nontrivial law, then it satisfies a nontrivial law in two variables, because a free group of countable rank embeds in $\Ftwo$. This contradicts the first assertion.
+\end{proof}
+
+\begin{remark}
+\Cref{prop:blocks} needs neither properness of $X$ nor discreteness of the action. It shows that a group satisfying a nontrivial law has zero drift for every symmetric finitely supported random walk and every isometric action on a CAT(0) space.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{HIJKW26}
+
+\bibitem[AB08]{AB08} P. Abramenko and K. S. Brown, \emph{Buildings. Theory and applications}, Graduate Texts in Mathematics 248, Springer, New York, 2008.
+
+\bibitem[AB98]{AB98} S. Adams and W. Ballmann, \emph{Amenable isometry groups of Hadamard spaces}, Math. Ann. \textbf{312} (1998), 183--195.
+
+\bibitem[Bal85]{Bal85} W. Ballmann, \emph{Nonpositively curved manifolds of higher rank}, Ann. of Math. (2) \textbf{122} (1985), 597--609.
+
+\bibitem[Bal95]{Bal95} W. Ballmann, \emph{Lectures on spaces of nonpositive curvature}, DMV Seminar 25, Birkh\"auser, Basel, 1995.
+
+\bibitem[BB95]{BB95} W. Ballmann and M. Brin, \emph{Orbihedra of nonpositive curvature}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{82} (1995), 169--209.
+
+\bibitem[BH99]{BH99} M. R. Bridson and A. Haefliger, \emph{Metric spaces of non-positive curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem[BMS16]{BMS16} H. Bennett, C. Mooney and R. Spatzier, \emph{Affine maps between CAT(0) spaces}, Geom. Dedicata \textbf{180} (2016), 1--16, arXiv:1309.1013.
+
+\bibitem[BS87]{BS87} K. Burns and R. Spatzier, \emph{Manifolds of nonpositive curvature and their buildings}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{65} (1987), 35--59.
+
+\bibitem[Cap09]{Cap09} P.-E. Caprace, \emph{Amenable groups and Hadamard spaces with a totally disconnected isometry group}, Comment. Math. Helv. \textbf{84} (2009), 437--455, arXiv:0705.1980.
+
+\bibitem[Cap14]{Cap14} P.-E. Caprace, \emph{Lectures on proper CAT(0) spaces and their isometry groups}, in: Geometric group theory, IAS/Park City Mathematics Series 21, American Mathematical Society, Providence, RI, 2014, pp. 91--125.
+
+\bibitem[CF10]{CF10} P.-E. Caprace and K. Fujiwara, \emph{Rank-one isometries of buildings and quasi-morphisms of Kac--Moody groups}, Geom. Funct. Anal. \textbf{19} (2010), 1296--1319.
+
+\bibitem[CM09]{CM09} P.-E. Caprace and N. Monod, \emph{Isometry groups of non-positively curved spaces: structure theory}, J. Topol. \textbf{2} (2009), 661--700, arXiv:0809.0457.
+
+\bibitem[CM13]{CM13} P.-E. Caprace and N. Monod, \emph{Fixed points and amenability in non-positive curvature}, Math. Ann. \textbf{356} (2013), 1303--1337, arXiv:1203.1058.
+
+\bibitem[CM15]{CM15} P.-E. Caprace and N. Monod, \emph{An indiscrete Bieberbach theorem: from amenable CAT(0) groups to Tits buildings}, J. \'Ec. polytech. Math. \textbf{2} (2015), 333--383, arXiv:1502.04583.
+
+\bibitem[CS11]{CS11} P.-E. Caprace and M. Sageev, \emph{Rank rigidity for CAT(0) cube complexes}, Geom. Funct. Anal. \textbf{21} (2011), 851--891.
+
+\bibitem[CLS26a]{CLS26a} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity for Hadamard spaces}, preprint, arXiv:2612.31289v1, 2026.
+
+\bibitem[CLS26b]{CLS26b} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity at infinity}, preprint, arXiv:2612.35211v1, 2026.
+
+\bibitem[Ers11]{Ers11} M. Ershov, \emph{Kazhdan quotients of Golod--Shafarevich groups}, with appendices by M. Ershov and A. Jaikin-Zapirain, Proc. Lond. Math. Soc. (3) \textbf{102} (2011), 599--636.
+
+\bibitem[GO07]{GO07} R. Geoghegan and P. Ontaneda, \emph{Boundaries of cocompact proper CAT(0) spaces}, Topology \textbf{46} (2007), 129--137, arXiv:math/0407506.
+
+\bibitem[Gol64]{Gol64} E. S. Golod, \emph{On nil-algebras and finitely approximable $p$-groups}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{28} (1964), 273--276 (in Russian).
+
+\bibitem[HIJKW26]{HIJKW26} J. Hou, H. Izeki, R. Ji, A. Karlsson and Y. Wu, \emph{Torsion subgroups and fixed-point rigidity in CAT(0) geometry}, preprint, arXiv:2603.26158, 2026.
+
+\bibitem[JW25]{JW25} R. Ji and Y. Wu, \emph{The Tits alternative for visibility spaces}, preprint, arXiv:2510.01008, 2025.
+
+\bibitem[KOP24]{KOP24} C. Karpinski, D. Osajda and P. Przytycki, \emph{Weak Tits alternative for groups acting geometrically on buildings}, J. Algebra \textbf{656} (2024), 259--275, arXiv:2306.16546.
+
+\bibitem[KL97]{KL97} B. Kleiner and B. Leeb, \emph{Rigidity of quasi-isometries for symmetric spaces and Euclidean buildings}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{86} (1997), 115--197.
+
+\bibitem[Kle99]{Kle99} B. Kleiner, \emph{The local structure of length spaces with curvature bounded above}, Math. Z. \textbf{231} (1999), 409--456.
+
+\bibitem[Lin18]{Lin18} G. Link, \emph{Hopf--Tsuji--Sullivan dichotomy for quotients of Hadamard spaces with a rank one isometry}, Discrete Contin. Dyn. Syst. \textbf{38} (2018), 5577--5613, arXiv:1706.00402.
+
+\bibitem[Neu54]{Neu54} B. H. Neumann, \emph{Groups covered by permutable subsets}, J. London Math. Soc. \textbf{29} (1954), 236--248.
+
+\bibitem[OP22]{OP22} D. Osajda and P. Przytycki, \emph{Tits alternative for 2-dimensional CAT(0) complexes}, Forum Math. Pi \textbf{10} (2022), Paper No. e25, arXiv:2110.01845.
+
+\bibitem[PS09]{PS09} P. Papasoglu and E. Swenson, \emph{Boundaries and JSJ decompositions of CAT(0)-groups}, Geom. Funct. Anal. \textbf{19} (2009), 558--590, arXiv:math/0701618.
+
+\bibitem[Ric20]{Ric20} R. Ricks, \emph{Boundary conditions detecting product splittings of CAT(0) spaces}, Groups Geom. Dyn. \textbf{14} (2020), 283--295, arXiv:1804.06374.
+
+\bibitem[SW05]{SW05} M. Sageev and D. T. Wise, \emph{The Tits alternative for CAT(0) cubical complexes}, Bull. London Math. Soc. \textbf{37} (2005), 706--710, arXiv:math/0405022.
+
+\bibitem[Sta22]{Sta22} S. Stadler, \emph{Rank rigidity for CAT(0) spaces without 3-flats}, preprint, arXiv:2212.07100, 2022.
+
+\bibitem[Sta24]{Sta24} S. Stadler, \emph{CAT(0) spaces of higher rank II}, Invent. Math. \textbf{235} (2024), 709--743, arXiv:2212.07092.
+
+\bibitem[Sta26]{Sta26} S. Stadler, \emph{Rigidity of ideal symmetric sets}, J. Differential Geom., online first, arXiv:2405.16238.
+
+\bibitem[Tit72]{Tit72} J. Tits, \emph{Free subgroups in linear groups}, J. Algebra \textbf{20} (1972), 250--270.
+
+\bibitem[Tit74]{Tit74} J. Tits, \emph{Buildings of spherical type and finite BN-pairs}, Lecture Notes in Mathematics 386, Springer, Berlin, 1974.
+
+\end{thebibliography}
+\end{document}
