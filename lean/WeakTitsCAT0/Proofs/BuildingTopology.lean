@@ -10,7 +10,7 @@ public import WeakTitsCAT0.Proofs.WeylBuilding
 This module proves:
 - `freeGroup2_injective_of_pingPong`: elementary ping-pong lemma for `FreeGroup (Fin 2)`
 - `spherical_barycenter_spec`: unique spherical barycenter fixed-point lemma (for Prop. 3.5 Step 5)
-- `BuildingCtx`: chamber space `Ch`, point extraction `chamberPt`, finite-index type-preserving
+- `BuildingData`: chamber space `Ch`, point extraction `chamberPt`, finite-index type-preserving
   normal subgroup `G₀`, and full limit set of `G₀`
 - **Lemma 3.1** (`lemma_3_1_1`–`lemma_3_1_4`): continuity of `θ`, compactness/first-countability
   of `Ch` and continuity of `C ↦ C(s)`, closedness of fixed-type galleries, openness of `Opp`
@@ -1046,8 +1046,8 @@ lemma G0_hasFullLimitSet (hlim : HasFullLimitSet G o) :
     ∀ ξ : GeodesicRay o, ∃ g : ℕ → B.G0, TendstoRay o (fun n => (g n).1 • o) ξ := by
   have : B.G0.FiniteIndex := B.G0_finiteIndex
   have : Finite (G ⧸ B.G0) := Subgroup.finite_quotient_of_finiteIndex
-  -- Choose coset representatives `rep : G ⧸ B.G0 → G`; every `g : G` writes as `h * (rep q)⁻¹`?
-  -- Even cleaner: `G0` is normal, so `g = (g * (rep q)⁻¹) * rep q` where `g * (rep q)⁻¹ ∈ G0`!
+  -- Since `G₀` is normal in `G`, every `g : G` can be written as `(g * (rep q)⁻¹) * rep q`
+  -- with `g * (rep q)⁻¹ ∈ G₀`.
   have hnorm : B.G0.Normal := B.G0_normal
   let rep : G ⧸ B.G0 → G := Quotient.out
   intro ξ
@@ -1136,20 +1136,9 @@ theorem lemma_3_3_1b {w₀ : B.W} (hw₀ : ∀ w : B.W, B.cs.length w ≤ B.cs.l
     have h1 := (B.lemma_3_1_2 (B.op B.t)).continuousAt.tendsto.comp hψ_lim
     have h2 := hopt_lim.comp (hφ_mono.comp hψ_mono).tendsto_atTop
     exact tendsto_nhds_unique h1 h2
-  -- Show `F = D` from `F(op t) = D(op t)`: `F` and `D` have the same opposite chambers?
-  -- Even simpler: pick `H` opposite to `D` (`δ H D = w₀`), so `titsAngle (H t) (D (op t)) = π`,
-  -- hence `titsAngle (H t) (F (op t)) = π`, so `δ H F = w₀`; no, use `op t` is regular!
-  -- Wait: `t` is regular, so `op t` is ALSO regular, or even simpler: in a common apartment
-  -- containing `F(op t)` and `F(t)`, actually pick `H` with `δ D H = w₀` — wait: does `F(op t) = D(op t)`
-  -- imply `F = D` directly from `B.hopp`?
-  -- CHECK: `δ H F = w₀ ↔ titsAngle (H t) (F (op t)) = π ↔ titsAngle (H t) (D (op t)) = π ↔ δ H D = w₀`!
-  -- So `F` and `D` have the EXACT SAME set of opposite chambers!
-  -- If `F ≠ D`, pick a simple `i` with `cs.IsRightDescent (δ F D) i`? No, pick `H` with
-  -- `δ D H = w₀` AND `δ F H = w₀`? No, we want `H` opposite to ONE and not the other!
-  -- Even easier: let `v = (δ F D)⁻¹ * w₀`! Since `F ≠ D`, `ℓ(δ F D) ≥ 1`, so `ℓ(v) < ℓ(w₀)`.
-  -- Pick `H` with `δ D H = v`! Then `ℓ(δ F D) + ℓ(δ D H) = ℓ(w₀)`, so `δ F H = w₀` (`H` is opposite to `F`),
-  -- hence `δ H F = w₀` (since `w₀⁻¹ = w₀`!), while `δ H D = v⁻¹ ≠ w₀` (since `ℓ(v⁻¹) = ℓ(v) < ℓ(w₀)`)!!
-  -- CONTRADICTION!! OH WHAT A 4-LINE GEM!!
+  -- From `F(op t) = D(op t)` and `B.hopp`, `F` and `D` have the same opposite chambers.
+  -- If `F ≠ D`, taking `v = (δ F D)⁻¹ * w₀` (so `ℓ(v) < ℓ(w₀)`) and choosing `H` with `δ D H = v`
+  -- gives `δ F H = w₀` (hence `δ H F = w₀`), while `δ H D = v⁻¹ ≠ w₀`, a contradiction.
   have hFD : F = D := by
     have : IsWeylBuilding B.cs B.δ := B.isWeylBuilding
     have : Finite B.W := B.finite_W

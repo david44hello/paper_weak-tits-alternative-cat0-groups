@@ -14,7 +14,7 @@ From `IsCAT0 X` and `[ProperSpace X]` alone (zero external citations!), we prove
 - Geodesic segment uniqueness and convexity of the distance function
 - Pointwise convergence characterization, Hausdorffness, compactness, and first-countability
   of `GeodesicRay o` with the cone topology (`ContinuousMap.compactOpen`)
-- Sequential compactness of `X ∪ ∂X` (`exists_tendstoRay_subseq`)
+- Sequential compactness of `X ∪ ∂X` for sequences in `X` escaping to infinity (`exists_tendstoRay_subseq`)
 - Monotonicity, bounds, lower semicontinuity, and isometry invariance of `titsAngle`
 - Existence, uniqueness, continuity, and group-action axioms for the induced isometric action
   `boundaryAct` on `GeodesicRay o`

@@ -5,7 +5,11 @@
   "theorem_names": [
     "WeakTitsCAT0.proposition_6_1",
     "WeakTitsCAT0.theorem_1_3",
-    "WeakTitsCAT0.theorem_1_5"
+    "WeakTitsCAT0.theorem_1_5",
+    "WeakTitsCAT0.theorem_1_4",
+    "WeakTitsCAT0.theorem_1_1",
+    "WeakTitsCAT0.theorem_1_1_irreducible",
+    "WeakTitsCAT0.theorem_1_2"
   ],
   "permitted_axioms": [
     "propext",

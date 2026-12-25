@@ -2,5 +2,8 @@
 module
 
 public import WeakTitsCAT0.Defs
+public import WeakTitsCAT0.Stage2Defs
 public import WeakTitsCAT0.NonVacuity
+public import WeakTitsCAT0.Stage2NonVacuity
 public import WeakTitsCAT0.Paper.Statements
+public import WeakTitsCAT0.Paper.Stage2Statements
