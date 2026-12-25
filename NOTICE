@@ -1,0 +1,10 @@
+NOTICE
+
+Copyright (C) Dave Goel 2026–now.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party attributions:
+- `lean/WeakTitsCAT0/Proofs/ContractingSum.lean` adapts the contracting-average proof for
+  non-amenable discrete groups from https://github.com/openai/math
+  (`OAI/Analysis/Unitarizability/{Model,Regular,Average,VectorMean,CompactMean,Contracting}.lean`),
+  licensed under the Apache License, Version 2.0.
