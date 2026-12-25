@@ -770,56 +770,7 @@ def CLS26bTheorem1Discrete (X : Type u) [MetricSpace X] [ProperSpace X] (o : X) 
     IsNontrivialSphericalJoin (GeodesicRay o) titsAngle ∨
       IsThickIrreducibleSphericalBuilding (GeodesicRay o) titsAngle
 
-/-- The Section 2.4 core of the paper (non-discrete adaptations of `[CLS26a, CLS26b]`):
-- `prop_2_5_antipodal`: Proposition 2.5 (existence of two antipodal minimal points under `(R0)–(R3)`
-  including non-Euclidean `Y` and `diam_T(∂Y) ≤ 3π/2`);
-- `prop_2_6_minimal`: Proposition 2.6 (if `G` acts minimally on `∂Y` under `(R0)–(R3)` including
-  non-Euclidean `Y` and `diam_T(∂Y) ≤ 3π/2`, then `Y` contains a rank-one line);
-- `prop_2_8_symmetric`: Proposition 2.8 (`[CLS26b, Prop. 8]`) together with the final `[CM15, Lem. 3.2]`
-  thickness/irreducibility and dimension `≥ 1` upgrade (§2.4): a nonempty proper closed
-  symmetric subset of `∂Y` implies `∂_T Y` is a nontrivial spherical join or a thick irreducible
-  spherical building of dimension `≥ 1`. -/
-structure CLS26NonDiscreteCore : Prop where
-  prop_2_5_antipodal :
-    ∀ {Y : Type u} [MetricSpace Y] [ProperSpace Y] (o : Y),
-      IsCAT0 Y → ¬ Bornology.IsBounded (Set.univ : Set Y) →
-      IsIrreducibleMetric Y → IsBoundaryMinimal Y o →
-      (¬ ∃ m : ℕ, Nonempty (Y ≃ᵢ EuclideanSpace ℝ (Fin m))) →
-      ¬ IsNontrivialSphericalJoin (GeodesicRay o) titsAngle →
-      TitsDiameterLeThreePiHalves o →
-      ∀ {G : Type u} [Group G] [Countable G] [MulAction G Y],
-        IsCocompactAction G Y → IsMinimalAction G Y →
-        ¬ FixesBoundaryPoint G o → (¬ ∃ g : G, IsRankOneIsometry Y g) →
-        ∃ (M N : Set (GeodesicRay o)) (m m' : GeodesicRay o),
-          IsBoundaryMinimalSet G o M ∧ IsBoundaryMinimalSet G o N ∧
-          m ∈ M ∧ m' ∈ N ∧ titsAngle m m' = Real.pi
-  prop_2_6_minimal :
-    ∀ {Y : Type u} [MetricSpace Y] [ProperSpace Y] (o : Y),
-      IsCAT0 Y → ¬ Bornology.IsBounded (Set.univ : Set Y) →
-      IsIrreducibleMetric Y → IsBoundaryMinimal Y o →
-      (¬ ∃ m : ℕ, Nonempty (Y ≃ᵢ EuclideanSpace ℝ (Fin m))) →
-      ¬ IsNontrivialSphericalJoin (GeodesicRay o) titsAngle →
-      TitsDiameterLeThreePiHalves o →
-      ∀ {G : Type u} [Group G] [Countable G] [MulAction G Y],
-        IsCocompactAction G Y → IsMinimalAction G Y →
-        ¬ FixesBoundaryPoint G o → (¬ ∃ g : G, IsRankOneIsometry Y g) →
-        IsBoundaryMinimalSet G o Set.univ →
-        ∃ c : ℝ → Y, IsRankOneLine c
-  prop_2_8_symmetric :
-    ∀ {Y : Type u} [MetricSpace Y] [ProperSpace Y] (o : Y),
-      IsCAT0 Y → ¬ Bornology.IsBounded (Set.univ : Set Y) →
-      IsIrreducibleMetric Y → IsBoundaryMinimal Y o →
-      ¬ IsNontrivialSphericalJoin (GeodesicRay o) titsAngle →
-      ∀ {G : Type u} [Group G] [MulAction G Y],
-        IsCocompactAction G Y →
-        ∀ A : Set (GeodesicRay o), A.Nonempty → A ≠ Set.univ → IsClosed A →
-          IsSymmetricBoundarySet A →
-          IsNontrivialSphericalJoin (GeodesicRay o) titsAngle ∨
-            IsThickIrreducibleSphericalBuilding (GeodesicRay o) titsAngle
-
-
 end
-
 
 /-- Proposition 6.1: Let `G` act by isometries on a CAT(0) space `X` with base point `o`,
 and let `μ` be a finitely supported symmetric probability distribution on `G` whose random
@@ -868,37 +819,6 @@ theorem theorem_1_5 {G X : Type*} [Group G] [MetricSpace X] [ProperSpace X]
 section
 universe u
 
-/-- Theorem 1.4 (Boundary alternative without discreteness): Let `G` act cocompactly by
-isometries on an unbounded proper CAT(0) space `X` with basepoint `o`, without global boundary
-fixed points and without rank-one isometries. Assuming `BoundaryPublishedInputs` and the
-Section 2.4 non-discrete adaptation core `CLS26NonDiscreteCore`, the Tits boundary `∂_T X` is
-a nontrivial spherical join or a thick irreducible spherical building of dimension `≥ 1`. -/
-theorem theorem_1_4 {X : Type u} [MetricSpace X] [ProperSpace X] (o : X)
-    (hcat : IsCAT0 X) (hunb : ¬ Bornology.IsBounded (Set.univ : Set X))
-    {G : Type u} [Group G] [MulAction G X]
-    (hcoc : IsCocompactAction G X)
-    (hnofix : ¬ FixesBoundaryPoint G o)
-    (hnorank1 : ¬ ∃ g : G, IsRankOneIsometry X g)
-    (hpub : BoundaryPublishedInputs.{u})
-    (hcls : CLS26NonDiscreteCore.{u}) :
-    IsNontrivialSphericalJoin (GeodesicRay o) titsAngle ∨
-      IsThickIrreducibleSphericalBuilding (GeodesicRay o) titsAngle := by
-  sorry
-
-/-- Theorem 1.1 (Weak Tits alternative for CAT(0) groups): Every group `Γ` acting geometrically
-on a nonempty proper CAT(0) space `X` is either virtually abelian or contains a nonabelian free
-subgroup `F₂`, conditional on the declared external inputs `BoundaryPublishedInputs`,
-`Section4PublishedInputs`, `CLS26NonDiscreteCore` (§2.4), and `SphericalBuildingWeylTheory`. -/
-theorem theorem_1_1 {Γ X : Type u} [Group Γ] [MetricSpace X] [ProperSpace X] [Nonempty X]
-    [MulAction Γ X] (hact : IsGeometricAction Γ X)
-    (hpub2 : BoundaryPublishedInputs.{u})
-    (hpub4 : Section4PublishedInputs.{u})
-    (hcls : CLS26NonDiscreteCore.{u})
-    (hB : ∀ (Y : Type u) [MetricSpace Y] [ProperSpace Y] (o : Y), IsCAT0 Y →
-      SphericalBuildingWeylTheory (GeodesicRay o) titsAngle) :
-    IsVirtuallyAbelian Γ ∨ ContainsFreeSubgroup2 Γ := by
-  sorry
-
 /-- Theorem 1.1 (Irreducible minimal specialization directly from printed discrete `[CLS26b, Theorem 1]`):
 for any geometric minimal action on an irreducible proper CAT(0) space `X`, `Γ` is virtually
 abelian or contains `F₂`, conditional on `BoundaryPublishedInputs`, `Section4PublishedInputs`,
@@ -913,23 +833,6 @@ theorem theorem_1_1_irreducible {Γ X : Type u} [Group Γ] [MetricSpace X] [Prop
     (hcls1 : CLS26bTheorem1Discrete X o)
     (hB : SphericalBuildingWeylTheory (GeodesicRay o) titsAngle) :
     IsVirtuallyAbelian Γ ∨ ContainsFreeSubgroup2 Γ := by
-  sorry
-
-/-- Theorem 1.2 (Weak Tits alternative for cocompact subgroups of `Is(X)`): Let `G ≤ Is(X)` act
-cocompactly on a nonempty proper CAT(0) space `X`. Conditional on `BoundaryPublishedInputs`,
-`Section4PublishedInputs`, `TransverseSpaceInputs X`, `CLS26NonDiscreteCore`, and
-`SphericalBuildingWeylTheory`, `G` contains a nonabelian free subgroup `F₂` or has amenable
-closure in `Is(X)` (with the compact-open topology). -/
-theorem theorem_1_2 {X : Type u} [MetricSpace X] [ProperSpace X] [Nonempty X]
-    (hcat : IsCAT0 X) (G : Subgroup (X ≃ᵢ X))
-    (hcoc : @IsCocompactAction G X _ _ (isometrySubgroupMulAction G))
-    (hpub2 : BoundaryPublishedInputs.{u})
-    (hpub4 : Section4PublishedInputs.{u})
-    (htrans : TransverseSpaceInputs X)
-    (hcls : CLS26NonDiscreteCore.{u})
-    (hB : ∀ (Z : Type u) [MetricSpace Z] [ProperSpace Z] (o : Z), IsCAT0 Z →
-      SphericalBuildingWeylTheory (GeodesicRay o) titsAngle) :
-    ContainsFreeSubgroup2 G ∨ HasAmenableClosure G := by
   sorry
 
 end

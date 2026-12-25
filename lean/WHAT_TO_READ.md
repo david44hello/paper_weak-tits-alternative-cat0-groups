@@ -6,7 +6,7 @@ The comments above the compared theorems name all hypotheses. All other comments
 
 ## The short version
 
-1. The seven compared statements stand in `RegistryChallenge.lean`, after all definitions that they use, with open proofs. The library proves them under the exact same names in `WeakTitsCAT0/Paper/Statements.lean` and `WeakTitsCAT0/Paper/Stage2Statements.lean`, re-exported by `RegistrySolution.lean`. To trust the compared statements, read `RegistryChallenge.lean`; Lean and `lake comparator` check the rest.
+1. The four compared statements that rest on no open step of this paper's own proof (`proposition_6_1`, `theorem_1_3`, `theorem_1_5`, `theorem_1_1_irreducible`) stand in `RegistryChallenge.lean`, after all definitions that they use, with open proofs. The library proves them under the exact same names in `WeakTitsCAT0/Paper/Statements.lean` and `WeakTitsCAT0/Paper/Stage2Statements.lean`, re-exported by `RegistrySolution.lean`. Theorems 1.4, 1.1, and 1.2 remain proved in `WeakTitsCAT0/Paper/Stage2Statements.lean` (zero `sorry`, standard axioms only) given `CLS26NonDiscreteCore`, and are openly left outside the comparison in `RegistryChallenge.lean` and `comparator.json`. To trust the compared statements, read `RegistryChallenge.lean`; Lean and `lake comparator` check the rest.
 2. [CLAIM_MAP.tsv](CLAIM_MAP.tsv) maps every numbered main theorem of the paper and each formalized supporting lemma or proposition to its Lean declaration and scope status.
 3. `WeakTitsCAT0.proposition_6_1` is proved with no external results assumed. `WeakTitsCAT0.theorem_1_3` takes one cited external hypothesis (`AdamsBallmannCaprace`). `WeakTitsCAT0.theorem_1_5` takes one cited external hypothesis (`SphericalBuildingWeylTheory`). `WeakTitsCAT0.theorem_1_1_irreducible` (the irreducible minimal specialization of Theorem 1.1) takes only cited external hypotheses (`BoundaryPublishedInputs`, `Section4PublishedInputs`, `CLS26bTheorem1Discrete X o`, `SphericalBuildingWeylTheory`) and zero Section 2.4 non-discrete adaptations. `WeakTitsCAT0.theorem_1_4`, `WeakTitsCAT0.theorem_1_1`, and `WeakTitsCAT0.theorem_1_2` take cited external hypotheses together with `CLS26NonDiscreteCore` (three Section 2.4 steps of this paper's own proof adapting `[CLS26a, CLS26b]`, passed as an explicit theorem parameter; no custom Lean axioms).
 4. `WeakTitsCAT0/NonVacuity.lean` and `WeakTitsCAT0/Stage2NonVacuity.lean` prove concrete witnesses showing that selected defined predicates are non-vacuous and distinguish positive from negative examples (`Multiplicative ℤ` on `ℝ`, `Tripod3`, `ℝ²` spherical join and transverse projection `ℝ² → ℝ`, and `⊥ ≤ Is(ℝ)` amenable closure).
@@ -42,23 +42,23 @@ The comments above the compared theorems name all hypotheses. All other comments
 | `CLS26bTheorem1Discrete X o` | Principal boundary-alternative implication of the printed discrete rank-rigidity preprint `[CLS26b, Theorem 1]` (`arXiv:2612.35211v1`, §1) |
 | `CLS26NonDiscreteCore` | Three Section 2.4 steps of this paper's own proof (`prop_2_5_antipodal`, `prop_2_6_minimal`, and `prop_2_8_symmetric` — the geometric version of Proposition 2.8 combined with the final dimension `≥ 1` and `[CM15, Lem. 3.2]` thickness/irreducibility upgrade) adapting internal arguments of `[CLS26a]` (`arXiv:2612.31289v1`) and `[CLS26b]` (`arXiv:2612.35211v1`) |
 
-## The compared statements
+## The compared statements (and library-only main theorems)
 
-| Paper (version 1) | Lean declaration | Theorem inputs |
-| --- | --- | --- |
-| Proposition 6.1 | `WeakTitsCAT0.proposition_6_1` | None |
-| Theorem 1.3 | `WeakTitsCAT0.theorem_1_3` | `AdamsBallmannCaprace` |
-| Theorem 1.5 | `WeakTitsCAT0.theorem_1_5` | `SphericalBuildingWeylTheory` |
-| Theorem 1.4 | `WeakTitsCAT0.theorem_1_4` | `BoundaryPublishedInputs`, `CLS26NonDiscreteCore` |
-| Theorem 1.1 | `WeakTitsCAT0.theorem_1_1` | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `CLS26NonDiscreteCore`, `SphericalBuildingWeylTheory` |
-| Theorem 1.1 (irreducible minimal) | `WeakTitsCAT0.theorem_1_1_irreducible` | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `CLS26bTheorem1Discrete`, `SphericalBuildingWeylTheory` |
-| Theorem 1.2 | `WeakTitsCAT0.theorem_1_2` | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `TransverseSpaceInputs`, `CLS26NonDiscreteCore`, `SphericalBuildingWeylTheory` |
+| Paper (version 1) | Lean declaration | Compared | Theorem inputs |
+| --- | --- | --- | --- |
+| Proposition 6.1 | `WeakTitsCAT0.proposition_6_1` | yes | None |
+| Theorem 1.3 | `WeakTitsCAT0.theorem_1_3` | yes | `AdamsBallmannCaprace` |
+| Theorem 1.5 | `WeakTitsCAT0.theorem_1_5` | yes | `SphericalBuildingWeylTheory` |
+| Theorem 1.1 (irreducible minimal) | `WeakTitsCAT0.theorem_1_1_irreducible` | yes | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `CLS26bTheorem1Discrete`, `SphericalBuildingWeylTheory` |
+| Theorem 1.4 | `WeakTitsCAT0.theorem_1_4` | no (library only) | `BoundaryPublishedInputs`, `CLS26NonDiscreteCore` |
+| Theorem 1.1 | `WeakTitsCAT0.theorem_1_1` | no (library only) | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `CLS26NonDiscreteCore`, `SphericalBuildingWeylTheory` |
+| Theorem 1.2 | `WeakTitsCAT0.theorem_1_2` | no (library only) | `BoundaryPublishedInputs`, `Section4PublishedInputs`, `TransverseSpaceInputs`, `CLS26NonDiscreteCore`, `SphericalBuildingWeylTheory` |
 
 ## How the proof is organized
 
 | Step | Main result | File in `WeakTitsCAT0/` |
 | --- | --- | --- |
-| Shared definitions (§§1–6) | All definitions appearing in the seven compared statements: CAT(0), geometric/cocompact/minimal actions, irreducibility, rank-one lines, random walks, visual boundary, spherical joins, Kleiner–Leeb thick atlas, compact-open topological amenability, transverse spaces & `RefiningSequence`, and all cited external and §2.4 input structures (`Stage2Defs.lean` re-exports `Defs.lean`) | `Defs.lean`, `Stage2Defs.lean` |
+| Shared definitions (§§1–6) | All definitions appearing in the compared and library statements: CAT(0), geometric/cocompact/minimal actions, irreducibility, rank-one lines, random walks, visual boundary, spherical joins, Kleiner–Leeb thick atlas, compact-open topological amenability, transverse spaces & `RefiningSequence`, and all cited external and §2.4 input structures (`Stage2Defs.lean` re-exports `Defs.lean`) | `Defs.lean`, `Stage2Defs.lean` |
 | Consistency & predicate witnesses | `Multiplicative ℤ` on `ℝ`, `Tripod3`, `ℝ²` spherical join and transverse projection `ℝ² → ℝ`, `⊥ ≤ Is(ℝ)` amenable closure | `NonVacuity.lean`, `Stage2NonVacuity.lean` |
 | Deterministic broken geodesics | Explicit CAT(0) CN-inequality recursion for broken geodesics without ultralimits | `Proofs/BrokenGeodesic.lean` |
 | Drift concentration & Prop. 6.1 | Block averaging, Chebyshev concentration, word bookkeeping, and proof of Proposition 6.1 | `Proofs/DriftConcentration.lean` |
@@ -74,7 +74,7 @@ The comments above the compared theorems name all hypotheses. All other comments
 | Rank-one ping-pong (Lemma 4.2) | Reduced-word injectivity, Neumann coset cover avoidance, and free subgroup `F₂` from the external north-south dynamics input | `Proofs/RankOnePingPong.lean` |
 | Join splitting (Lemma 4.3) | CAT(0) Busemann functions, horoball intersection, 1-Lipschitz nearest-point estimate, and the nontrivial metric reducibility consequence (`¬ IsIrreducibleMetric Y`) | `Proofs/JoinSplitting.lean` |
 | Main theorems (§§4–5) | Compact-open topological group `Is(X)`, finite-index closure amenability, Proposition 4.4, Theorem 1.1, `theorem_1_1_irreducible`, Proposition 5.1, and Theorem 1.2 | `Proofs/MainTheorems.lean` |
-| Public statements | Re-exports all seven compared declarations matching `RegistryChallenge.lean` | `Paper/Statements.lean`, `Paper/Stage2Statements.lean` |
+| Public statements | Exports the four compared declarations matching `RegistryChallenge.lean` (`proposition_6_1`, `theorem_1_3`, `theorem_1_5`, `theorem_1_1_irreducible`) and the three library-only theorems (`theorem_1_4`, `theorem_1_1`, `theorem_1_2`) | `Paper/Statements.lean`, `Paper/Stage2Statements.lean` |
 
 ## Where the Lean proof differs from the paper
 
@@ -90,7 +90,7 @@ All proofs build cleanly in Lean `v4.35.0` with Mathlib `v4.35.0` as the sole ex
 
 - **Lean 4 (`v4.35.0`):** full `lake build WeakTitsCAT0 RegistrySolution` and `lake env lean PrintAxioms.lean`.
 - **Comparator (`lake comparator`):** confirms that `RegistrySolution` proves the exact types declared in `RegistryChallenge.lean` using only the three permitted standard axioms.
-- **Standalone `nanoda` (`0.4.32`):** independent Rust kernel replay of the Comparator export for all seven compared theorems.
+- **Standalone `nanoda` (`0.4.32`):** independent Rust kernel replay of the Comparator export for all four compared theorems (and the full library).
 
 ## What is not here
 
